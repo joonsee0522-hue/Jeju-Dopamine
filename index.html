@@ -101,6 +101,14 @@ dd{margin:0}
 .stay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.stay a{text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px}
 .pin.real{background:#fff;outline:3px solid var(--or);outline-offset:-1px}
 .igwrap{margin:10px 0}.igf{width:100%;height:520px;border:0;border-radius:16px;background:#fff;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}.seg .dot,.rrow .dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--or);color:var(--dk);font-size:12px;font-weight:800;margin-left:4px}
+.rrow{display:grid;gap:2px;width:100%;text-align:left;border:0;color:var(--ink);font:inherit;cursor:pointer}.rrow .last{color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:46vh;overflow-y:auto;padding:4px 2px}
+.msg{max-width:84%;background:var(--bg2);border-radius:16px 16px 16px 4px;padding:8px 12px;align-self:flex-start}.msg.me{align-self:flex-end;background:var(--or);color:var(--dk);border-radius:16px 16px 4px 16px}
+.msg p{margin:2px 0 0;font-size:15px;line-height:1.45;word-break:break-word}.msg .who{font-size:12px;color:var(--soft)}.msg.me .who{color:#5a2a10}
+.mact{display:flex;gap:6px;margin-top:6px}.mact button{border:0;border-radius:8px;min-height:32px;padding:0 10px;background:var(--bg3);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.send{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}.send input{min-height:48px;border-radius:14px;border:1px solid var(--line,#43372F);background:var(--bg2);color:var(--ink);font:inherit;padding:0 12px}.send .btn{min-height:48px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.links a{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .empty{background:var(--bg2);border-radius:16px;padding:18px;text-align:center;margin-top:10px}
 .empty p{margin-bottom:10px;color:var(--soft)}
@@ -178,13 +186,13 @@ const L=[
 {id:'sosu',real:1,n:'소수의견',k:'bar',r:'신제주',ig:'sosu.jeju',nv:'https://naver.me/5Ne8vQc9',q:'소수의견 제주혼술바 본관',tag:'혼술바 · 180석',hour:'매일 20:00 ~ 06:00 · 연중무휴',pts:['시간마다 자리가 섞이는 혼술바','혼자 와도, 친구·연인과 와도 되는 180석'],intro:'"전국 최초 혼술바"를 내건 제주 혼술바예요. 시간마다 자리를 섞어 혼자 온 손님끼리 자연스럽게 어울려요.'},
 {id:'jajak',real:1,n:'자작',k:'bar',r:'신제주 · 제원',ig:'jeju_jajac',nv:'https://m.place.naver.com/restaurant/1156255123/home',q:'제주 자작 본점 혼술바',tag:'혼술바 · 본점',hour:'매일 19:30 ~ 06:00 · 연중무휴',pts:['만석이면 1시간마다 전체 자리 섞기, 100% 워크인','웨이팅 때 도보 3분 2·3호점에서 대기'],intro:'제원 쪽에 있는 자작 본점이에요. 예약 없이 바로 들어가는 워크인 방식이고, 지점이 여러 곳 있어요.'},
 {id:'sagyo',real:1,n:'사교장',k:'gh',r:'제주',ig:'sakyojang',nv:'https://m.place.naver.com/accommodation/1110832370/home',q:'제주사교장 게스트하우스',tag:'파티 게스트하우스',hour:'1부 파티 20:00 ~ 23:00 (인스타 소개 기준)',pts:['파티만 참여해도 돼요 (전화 예약)','1부 소셜 레크리에이션 파티'],ratio:'사장님이 인스타에 밝힌 성비: 남 2 : 여 1 유지',intro:'"여럿이 어울려 친해지는 공간"을 내건 제주 파티 게스트하우스예요. 묵지 않고 파티만 참여할 수도 있어요.'},
-{id:'jayu',real:1,n:'자유의지',k:'bar',r:'구제주 · 중앙로',q:'제주 자유의지 혼술바',tag:'예약제 혼술바',hour:'확인 중 · 예약 사이트에는 2부제 운영으로 나와요',pts:['예약제로 운영한다고 알려져 있어요','지점이 여러 곳이라 연결할 때 지점을 확인해요'],intro:'제주시 중앙로 쪽에 있는 예약제 혼술바로 알려져 있어요. 인스타 계정을 확인하면 최근 게시물과 스토리 버튼이 생겨요.'},
+{id:'jayu',real:1,n:'자유의지',k:'bar',r:'구제주 · 중앙로(확인 중)',ig:'freewill.1_jeju',nv:'https://naver.me/xA32m3Ud',q:'자유의지 제주점 혼술바',tag:'혼술바 · 워크인',hour:'매일 20:00 ~ 04:00 · 연중무휴',pts:['예약 없이 워크인으로 들어가요','외부 음식을 가져가도 된다고 안내해요'],intro:'"최초의 혼술바"를 내건 자유의지 제주점이에요. 오기만 해도 친구가 생기는 곳이라고 스스로 소개해요.'},
 {id:'kkeul',real:1,n:'끌림',k:'gh',r:'제주 · 위치 확인 중',q:'제주 끌림 게스트하우스',tag:'정보 확인 중',hour:'확인 중',pts:['인스타 계정과 파티 일정 확인 중'],intro:'제주 게스트하우스 끌림이에요. 이름이 비슷한 숙소가 여러 곳 있어, 인스타 계정을 확인한 뒤 정보를 채워요.'},
-{id:'modu',real:1,n:'모두의제주',k:'gh',r:'제주 · 위치 확인 중',q:'모두의제주 게스트하우스',tag:'정보 확인 중',hour:'확인 중',pts:['인스타 계정과 파티 일정 확인 중'],intro:'제주 게스트하우스 모두의제주예요. 인스타 계정을 확인하면 최근 게시물과 스토리 버튼이 생겨요.'},
-{id:'aewol',real:1,n:'애월',k:'gh',r:'제주시 서쪽 · 애월',q:'애월 게스트하우스 파티',tag:'애월 게스트하우스 · 이름 확인 중',hour:'확인 중',pts:['정확한 가게 이름과 인스타 계정 확인 중'],intro:'애월에 있는 게스트하우스 자리예요. 정확한 가게 이름을 확인하면 정보를 채워요.'}];
+{id:'modu',real:1,n:'모두의제주',k:'gh',r:'제주 · 위치 확인 중',ig:'modu.jeju',q:'모두의제주 게스트하우스 혼술펍',tag:'1층 게하 · 2층 혼술펍',hour:'확인 중 · 인스타에서 확인',pts:['1층은 게스트하우스, 2층은 혼자 와서 다 함께 마시는 혼술펍','"강요 없는 인연, 억지 없는 텐션"을 내걸어요'],intro:'1층 게스트하우스와 2층 혼술펍이 함께 있는 모두의제주예요. 혼자 와서 다 함께 취하는 곳이라고 소개해요.'},
+{id:'aewol',real:1,n:'애월도',k:'gh',r:'제주시 서쪽 · 애월',ig:'aewoldo.guesthouse',q:'애월도 게스트하우스',tag:'오션뷰 게하 · 365일 파티',hour:'확인 중 · 남은 자리는 인스타 하이라이트에서',pts:['365일 파티를 연다고 소개해요','공항에서 15분, 돌담 마을의 오션뷰 게스트하우스'],intro:'애월 돌담 마을에 있는 오션뷰 게스트하우스 애월도예요. 소외되는 사람 없는 파티를 매일 연다고 소개해요.'}];
 /* 지도 핀 위치(rr=지역, x·y=그림 위 좌표). 위치를 모르는 곳은 핀 없이 목록에만 나온다. */
 Object.assign(L[0],{rr:'신제주',x:112,y:150,area:'제주 연동'});Object.assign(L[1],{rr:'신제주',x:140,y:106,area:'제주 연동 제원'});Object.assign(L[2],{rr:null,party:1});
-Object.assign(L[3],{rr:'구제주',x:245,y:165,area:'제주 중앙로'});Object.assign(L[4],{rr:null});Object.assign(L[5],{rr:null});Object.assign(L[6],{rr:'제주시 서쪽',x:40,y:178,area:'제주 애월'});
+Object.assign(L[3],{rr:'구제주',x:245,y:165,area:'제주 중앙로'});Object.assign(L[4],{rr:null});Object.assign(L[5],{rr:null,party:1});Object.assign(L[6],{rr:'제주시 서쪽',x:40,y:178,area:'제주 애월',party:1});
 const LIVE={updated:null,checked:null,ok:false,v:{}};
 const lv=id=>LIVE.v[id]||{};
 const on=p=>p.real&&lv(p.id).connected;
@@ -212,18 +220,42 @@ const PX=[
 {id:'x2',ex:1,day:'오늘',time:'22:30',r:'신제주',place:'혼술바 E',title:'파티 끝나고 2차 혼술바',memo:'조용히 한잔 더 하실 분, 택시 같이 타요.',max:3,cur:1,ago:12},
 {id:'x3',ex:1,day:'내일',time:'20:00',r:'제주시 동쪽',place:'게스트하우스 D',title:'내일 함덕 바비큐 파티 동행',memo:'버스로 이동해요. 바비큐 신청은 각자!',max:5,cur:3,ago:40}];
 const NO_CONTACT=/\d{2,4}[-. ]?\d{3,4}[-. ]?\d{4}|open\.kakao|오픈채팅|오픈톡|카톡|kakao|아이디|인스타\s*@|@[A-Za-z0-9_.]{3,}/i;
-const posts=()=>[...S.posts,...PX];
-const pcard=p=>{const j=S.joined.includes(p.id),cur=Math.min(p.max,p.cur+(j?1:0)),full=cur>=p.max,mine=!p.ex&&S.posts.includes(p);return `<div class="card pcard"><p class="sub">${p.day} ${esc(p.time)} · ${esc(p.r)} · ${esc(p.place)}${p.ex?' · 예시':' · 내가 쓴 글'}</p><p style="margin:4px 0 2px"><b>${esc(p.title)}</b></p>${p.memo?`<p class="sub">${esc(p.memo)}</p>`:''}
-<div class="pbar"><span>모집 ${cur}/${p.max}명</span><span class="sub">${p.ago!=null?p.ago+'분 전':'방금'}</span></div>
-<div class="two">${mine?`<button class="btn s" data-pdel="${p.id}">글 내리기</button>`:`<button class="btn ${j?'s':''}" data-join="${p.id}" ${j||full?'disabled':''}>${j?'신청했어요':full?'모집 끝':'같이 갈래요'}</button><button class="btn s" data-preport="${p.id}">신고</button>`}</div></div>`};
+/* Firebase(Firestore) 실시간 연결. 아래 module 스크립트가 연결되면 CLOUD.ready=true가 되고, 그 전이나 실패하면 이 기기 저장으로 동작한다. */
+const CLOUD={ready:false,uid:null,posts:[],msgs:{},dms:[],dmMsgs:{},api:null};
+const posts=()=>[...CLOUD.posts,...S.posts,...PX];
+const mineP=p=>p.cloud?p.author==CLOUD.uid:(!p.ex&&S.posts.includes(p));
+const headCount=p=>p.cloud?p.cnt:Math.min(p.max,p.cur+(S.joined.includes(p.id)?1:0));
+const pcard=p=>{const j=S.joined.includes(p.id)||(p.cloud&&CLOUD.joined&&CLOUD.joined.has(p.id)),cur=headCount(p),full=cur>=p.max,mine=mineP(p);return `<div class="card pcard"><p class="sub">${esc(p.day)} ${esc(p.time)} · ${esc(p.r)} · ${esc(p.place)}${p.ex?' · 예시':mine?' · 내가 쓴 글':p.cloud?' · '+esc(p.nick||''):''}</p><p style="margin:4px 0 2px"><b>${esc(p.title)}</b></p>${p.memo?`<p class="sub">${esc(p.memo)}</p>`:''}
+<div class="pbar"><span>모집 ${cur}/${p.max}명</span><span class="sub">${p.at?ago(p.at):p.ago!=null?p.ago+'분 전':'방금'}</span></div>
+<div class="two">${mine?`<button class="btn" data-room="${p.id}">대화방 들어가기</button><button class="btn s" data-pdel="${p.id}">글 내리기</button>`:j?`<button class="btn" data-room="${p.id}">대화방 들어가기</button><button class="btn s" data-preport="${p.id}">신고</button>`:`<button class="btn" data-join="${p.id}" ${full?'disabled':''}>${full?'모집 끝':'같이 갈래요'}</button><button class="btn s" data-preport="${p.id}">신고</button>`}</div></div>`};
+/* 파티원 대화방·쪽지. 지금은 이 기기(브라우저)에 저장하고, 같은 기기의 다른 창과는 바로 맞춰진다. 서버를 붙이면 sendRoom/sendDm만 바꾸면 된다. */
+const me=()=>{if(!S.me){S.me='혼술러 '+(1000+Math.floor(Math.random()*9000));save()}return S.me};
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 전'};
+const EXM={x1:[['감귤러버','저 19시쯤 도착해요! 파티 전에 근처 고기국수 어때요?',9],['올레걷는곰','좋아요, 저도 같이 먹을래요',6]],x2:[['밤바다','파티 끝나면 23시쯤 거실 앞에서 모여서 같이 가요',15]],x3:[['함덕러','버스 정류장에서 19:40에 봐요',30],['돌담길','바비큐 신청 마감이 18시래요!',22]]};
+const EXR={x1:['감귤러버','좋아요! 그럼 이따 거실에서 봬요'],x2:['밤바다','네네, 택시는 도착하면 같이 불러요'],x3:['돌담길','환영해요! 정류장에서 손 흔들게요']};
+const isCloudId=id=>String(id).startsWith('c_');
+const msgs=id=>isCloudId(id)?(CLOUD.msgs[id]||[]).map(m=>({...m,mine:m.uid==CLOUD.uid})):[...(EXM[id]||[]).map(([n,t,a])=>({n,t,ts:Date.now()-a*60000,ex:1})),...(S.chats[id]||[])];
+const rooms=()=>posts().filter(p=>S.joined.includes(p.id)||mineP(p));
+const seen=k=>(S.seen||{})[k]||0;
+const dmUnread=()=>Object.values(S.dms).reduce((a,l)=>a+l.filter(m=>!m.mine&&!m.read).length,0)+CLOUD.dms.filter(t=>t.lastBy!=CLOUD.uid&&t.at>seen(t.id)).length;
+const bubble=(m,room)=>`<div class="msg ${m.mine?'me':''}"><span class="who">${esc(m.mine?'나':m.n)}${m.ex?' · 예시':''} · ${ago(m.ts)}</span><p>${esc(m.t)}</p>${!m.mine&&room?`<span class="mact"><button data-dmto="${esc(m.n)}" ${m.uid?`data-dmuid="${esc(m.uid)}"`:''}>쪽지</button><button data-mreport="${esc(m.id||'')}">신고</button></span>`:''}</div>`;
+const syncNote=()=>CLOUD.ready?`<p class="note"><i class="lv-dot on"></i>실시간 연결됨 · 모집 글, 대화방, 쪽지가 다른 사람에게도 바로 떠요. 예시 모임(예시 표시)만 이 기기 안에서 움직여요.</p>`:`<p class="note">${CLOUD.err?'실시간 서버에 연결하지 못해 ':'실시간 서버에 연결하는 중이에요. 연결 전에는 '}대화와 쪽지가 이 기기 안에만 저장돼요. 예시 사람의 답장은 화면 확인용이에요.</p>`;
+const mtabs=()=>{const u=dmUnread();return `<div class="seg seg3" role="tablist" aria-label="메이트 메뉴">${[['board','모집 글'],['rooms',`대화방 ${rooms().length}`],['inbox',`쪽지${u?` <b class="dot">${u}</b>`:''}`]].map(([k,t])=>`<button role="tab" aria-selected="${(S.pv||'board')==k}" class="${(S.pv||'board')==k?'on':''}" data-pv="${k}">${t}</button>`).join('')}</div>`};
+function sendRoom(id,t){if(isCloudId(id)){CLOUD.api.sendRoom(id,t).catch(()=>toast('보내지 못했어요. 잠시 뒤 다시 해 주세요'));return}(S.chats[id]=S.chats[id]||[]).push({n:me(),t,ts:Date.now(),mine:1});save();draw();scrollEnd();
+if(EXR[id]&&!(S.chats[id]||[]).some(m=>m.ex)){setTimeout(()=>{S.chats[id].push({n:EXR[id][0],t:EXR[id][1],ts:Date.now(),ex:1});save();if(S.pv=='room'&&S.room==id){draw();scrollEnd()}},2200)}}
+function sendDm(to,t){if(S.dmUid&&CLOUD.ready){CLOUD.api.sendDm(S.dmUid,to,t).catch(()=>toast('보내지 못했어요. 잠시 뒤 다시 해 주세요'));return}(S.dms[to]=S.dms[to]||[]).push({n:me(),t,ts:Date.now(),mine:1});save();draw();scrollEnd();
+if(Object.values(EXM).flat().some(x=>x[0]==to)&&S.dms[to].filter(m=>!m.mine).length==0){setTimeout(()=>{S.dms[to].push({n:to,t:'쪽지 고마워요! 이따 거기서 봬요',ts:Date.now(),ex:1,read:S.pv=='dm'&&S.dmTo==to});save();draw();if(S.pv=='dm')scrollEnd()},2200)}}
+const scrollEnd=()=>{const l=document.querySelector('.msgs');if(l)l.scrollTop=l.scrollHeight};
 const LV={'한산':'var(--mi)','적당':'var(--ye)','북적':'var(--or)'};
 const R=['제주시 동쪽','제주시 서쪽','신제주','구제주','서귀포시'];
 const TASTE=['조용한 바 자리','이야기 나누기','게하 파티'];
 const KEY='jeju-dopamine-v2';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const S=Object.assign({step:0,region:'제주시 서쪽',taste:[],gwan:['c'],share:false,checked:[],posts:[],joined:[]},saved,{sv:'chat',pd:'전체',write:false,tab:'home',from:'home',f:'전체',sf:'전체',list:false,pick:null,alt:0,
+const S=Object.assign({step:0,region:'제주시 서쪽',taste:[],gwan:['c'],share:false,checked:[],posts:[],joined:[],chats:{},dms:{},me:'',blocked:[]},saved,{pv:'board',room:null,dmTo:null,sv:'chat',pd:'전체',write:false,tab:'home',from:'home',f:'전체',sf:'전체',list:false,pick:null,alt:0,
 chat:[['m','혼저 옵서! 오늘 밤 궁금한 걸 물어봐요. 가게 분위기, 코스, 귀가 방법까지 챙겨 드릴게요.']],owner:'적당',seats:3,ownerNews:''});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({step:S.step,region:S.region,taste:S.taste,gwan:S.gwan,share:S.share,checked:S.checked,posts:S.posts,joined:S.joined}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({step:S.step,region:S.region,taste:S.taste,gwan:S.gwan,share:S.share,checked:S.checked,posts:S.posts,joined:S.joined,chats:S.chats,dms:S.dms,me:S.me,blocked:S.blocked}))}catch(e){}};
+/* 같은 기기의 다른 창에서 대화·쪽지가 오면 바로 반영 */
+window.addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);Object.assign(S,{chats:n.chats||{},dms:n.dms||{},posts:n.posts||[],joined:n.joined||[]});if(S.tab=='mate'){draw();scrollEnd()}}catch(_){}});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const find=id=>P.find(p=>p.id==id)||L.find(p=>p.id==id);
@@ -310,9 +342,14 @@ ${c?`<p style="margin-top:6px">${v.lv?`<span class="bd" style="background:${LV[v
 <div class="links"><a class="btn" style="background:#03C75A;color:#fff;grid-column:1/-1" href="${nvURL(p)}" target="_blank" rel="noopener">네이버 지도·주소·전화</a></div>
 <div class="acts"><button class="btn s" data-gwan>${g?"괸당에서 빼기":"괸당에 담기"}</button><button class="btn s" data-tab="owner">사장님이세요?</button><button class="btn p" data-tab="safe" style="grid-column:1/-1">안전 귀가</button></div>${after(p)}
 <p class="note">${igh(p)?'소개·영업시간은 가게 인스타 소개글(2026-12-17 확인) 기준이에요.':'이 가게 정보는 공개 검색 결과 기준이라 아직 확인 중이에요.'} 방문 전 가게에 한 번 더 확인해 주세요.</p>`},
-story(){const list=P.filter(p=>S.sf=='전체'||p.r==S.sf);
-return `<h2>오늘 올라온 소식</h2><p class="sub">제휴 가게가 직접 연결한 계정의 스토리만 모아요.</p><div class="row">${['전체',...R].map(r=>`<button class="chip ${r==S.sf?'on':''}" data-sf="${r}">${r}</button>`).join('')}</div>
-${S.sf=="전체"?L.filter(igh).map(p=>`<div class="card"><p class="sub"><i class="lv-dot ${on(p)?"on":""}"></i>${p.n}<span class="realtag">실제 가게</span></p><p style="margin:4px 0 8px">${esc(on(p)?(lv(p.id).news||`오늘 스토리 ${lv(p.id).stories||0}개`):`@${igh(p)} · 오늘 스토리는 인스타에서 바로 볼 수 있어요`)}</p><div class="two"><button class="btn s" data-open="${p.id}">가게 보기</button><a class="btn s" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="${stURL(p)}" target="_blank" rel="noopener">스토리 보기</a></div></div>`).join(""):""}
+story(){const list=P.filter(p=>S.sf=='전체'||p.r==S.sf),ig=L.filter(igh),cur=find(S.ig)&&igh(find(S.ig))?find(S.ig):ig[0];
+return `<h2>오늘 올라온 소식</h2><p class="sub">실제 가게 인스타는 로그인 없이 바로 보여요. 가게가 새 글을 올리면 여기도 바로 바뀌어요.</p>
+<div class="sec"><h3>실제 가게 인스타 피드</h3><span class="sub">${ig.length}곳</span></div>
+<div class="row" role="tablist" aria-label="인스타를 볼 가게">${ig.map(p=>`<button class="chip ${p==cur?'on':''}" role="tab" aria-selected="${p==cur}" data-ig="${p.id}">${p.n}</button>`).join('')}</div>
+${cur?`<div class="card igcard"><p class="sub">@${esc(igh(cur))} · ${cur.tag}<span class="realtag">실제 가게</span></p><div class="igwrap"><iframe class="igf" src="https://www.instagram.com/${encodeURIComponent(igh(cur))}/embed/" title="${cur.n} 인스타그램 최근 게시물" loading="lazy"></iframe></div>
+<div class="two" style="margin-top:8px"><button class="btn s" data-open="${cur.id}">가게 보기</button><a class="btn s" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="${stURL(cur)}" target="_blank" rel="noopener">오늘 스토리(로그인)</a></div>
+<p class="sub" style="margin-top:6px">게시물 사진과 소개는 로그인 없이 보여요. 24시간 스토리만 인스타그램 정책상 로그인해야 볼 수 있어요.</p></div>`:''}
+<div class="sec"><h3>예시 가게 소식</h3></div><div class="row">${['전체',...R].map(r=>`<button class="chip ${r==S.sf?'on':''}" data-sf="${r}">${r}</button>`).join('')}</div>
 ${list.map((p,i)=>`<div class="card"><p class="sub">${p.n} · ${p.r} · ${(i+1)*7}분 전 · 예시</p><p style="margin:4px 0 8px">${esc(p.news)}</p><button class="btn s" data-open="${p.id}">가게 보기</button></div>`).join('')}`},
 party(){const list=posts().filter(p=>S.pd=='전체'||p.day==S.pd);
 return `<h2>파티원 구해요</h2><p class="sub">게하 파티, 2차 혼술, 택시 동행을 같이 갈 사람을 찾아요. 연락처는 적지 않고 앱 안에서 신청해요.</p>
@@ -333,7 +370,23 @@ ${S.write?`<form class="card pform" id="pf"><h3>파티원 모집 글 쓰기</h3>
 <div class="row">${['전체',...DAYS].map(d=>`<button class="chip ${d==S.pd?'on':''}" data-pd="${d}">${d}</button>`).join('')}</div>
 ${list.length?list.map(pcard).join(''):'<div class="empty"><p>아직 이 날 모집 글이 없어요. 첫 글을 올려 보세요.</p></div>'}
 <p class="note">"예시" 글은 화면 설명용이에요. 시안에서는 내가 쓴 글이 이 휴대폰에만 저장돼요.</p>`},
-mate(){return V.party()},
+mate(){if(S.pv=='room'&&posts().some(p=>p.id==S.room))return V.room();if(S.pv=='dm'&&S.dmTo)return V.dm();
+return `${mtabs()}${S.pv=='rooms'?V.rooms():S.pv=='inbox'?V.inbox():V.party()}`},
+rooms(){const r=rooms();return `<h2>대화방</h2><p class="sub">같이 갈래요를 신청했거나 내가 쓴 모집 글마다 대화방이 열려요.</p>
+${r.length?r.map(p=>{const l=msgs(p.id).slice(-1)[0];return `<button class="card rrow" data-room="${p.id}"><b>${esc(p.title)}</b><span class="sub">${p.day} ${esc(p.time)} · ${esc(p.place)}</span><span class="last">${l?esc((l.mine?'나':l.n)+': '+l.t):'아직 대화가 없어요. 먼저 인사해 보세요'}</span></button>`}).join(''):`<div class="card"><p><b>아직 들어간 대화방이 없어요</b></p><p class="sub" style="margin-top:4px">모집 글에서 "같이 갈래요"를 누르면 그 모임 대화방이 열려요.</p><button class="btn" style="margin-top:10px;width:100%" data-pv="board">모집 글 보러 가기</button></div>`}${syncNote()}`},
+room(){const p=posts().find(x=>x.id==S.room),n=headCount(p);
+return `<div class="top"><button class="back" data-pv="rooms">‹ 대화방</button><span class="sub">${n}/${p.max}명</span></div><h2 style="margin-top:6px">${esc(p.title)}</h2><p class="sub">${p.day} ${esc(p.time)} · ${esc(p.r)} · ${esc(p.place)}${p.ex?' · 예시 모임':''}</p>
+<div class="msgs" aria-live="polite">${msgs(p.id).map(m=>bubble(m,1)).join('')||'<p class="sub">아직 대화가 없어요. 먼저 인사해 보세요.</p>'}</div>
+<form class="send" id="cf"><label class="sr" for="cm">메시지</label><input id="cm" name="t" maxlength="200" autocomplete="off" placeholder="메시지 보내기 (연락처는 못 적어요)" required><button class="btn">보내기</button></form>
+<div class="two" style="margin-top:8px"><button class="btn s" data-tab="safe">안전 귀가</button><button class="btn s" data-leave="${p.id}">${mineP(p)?'모집 글 내리기':'대화방 나가기'}</button></div>${syncNote()}`},
+inbox(){const th=[...CLOUD.dms.map(t=>({n:t.nick,uid:t.other,u:t.lastBy!=CLOUD.uid&&t.at>seen(t.id)?1:0,last:(t.lastBy==CLOUD.uid?'나: ':'')+(t.last||''),ts:t.at})),
+...Object.entries(S.dms).filter(([n,l])=>l.length).map(([n,l])=>{const m=l.slice(-1)[0];return {n,u:l.filter(m=>!m.mine&&!m.read).length,last:(m.mine?'나: ':'')+m.t,ts:m.ts,ex:1}})].sort((a,b)=>b.ts-a.ts);
+return `<h2>쪽지</h2><p class="sub">대화방에서 이름 옆 "쪽지"를 누르면 그 사람과 둘이서만 이야기해요. 내 이름: ${esc(me())}</p>
+${th.length?th.map(t=>`<button class="card rrow" data-dmto="${esc(t.n)}" ${t.uid?`data-dmuid="${esc(t.uid)}"`:''}><b>${esc(t.n)}${t.ex&&!t.uid?' <span class="sub">· 이 기기</span>':''}${t.u?` <span class="dot">${t.u}</span>`:''}</b><span class="last">${esc(t.last)}</span><span class="sub">${ago(t.ts)}</span></button>`).join(''):`<div class="card"><p><b>아직 쪽지가 없어요</b></p><p class="sub" style="margin-top:4px">대화방에서 다른 사람 메시지 옆 "쪽지"를 눌러 보세요.</p></div>`}${syncNote()}`},
+dm(){const to=S.dmTo,pid=S.dmUid&&CLOUD.ready?[CLOUD.uid,S.dmUid].sort().join('_'):null,l=pid?(CLOUD.dmMsgs[pid]||[]).map(m=>({...m,mine:m.uid==CLOUD.uid})):(S.dms[to]||[]);if(pid){S.seen={...(S.seen||{}),[pid]:Date.now()};save()}else l.forEach(m=>m.read=true);
+return `<div class="top"><button class="back" data-pv="inbox">‹ 쪽지</button><button class="back" data-dmblock="${esc(to)}">차단</button></div><h2 style="margin-top:6px">${esc(to)}</h2><p class="sub">둘만 보는 쪽지예요. 만나기 전엔 공개된 곳에서 보고, 연락처는 나중에 직접 판단해서 주고받으세요.</p>
+<div class="msgs" aria-live="polite">${l.map(m=>bubble(m,0)).join('')||'<p class="sub">첫 쪽지를 보내 보세요.</p>'}</div>
+<form class="send" id="df"><label class="sr" for="dmi">쪽지</label><input id="dmi" name="t" maxlength="200" autocomplete="off" placeholder="쪽지 보내기 (연락처는 못 적어요)" required><button class="btn">보내기</button></form>${syncNote()}`},
 gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>
 ${S.gwan.length?S.gwan.map(id=>item(find(id))).join(''):'<div class="empty"><p>아직 괸당이 없어요. 마음에 드는 가게에서 "괸당에 담기"를 눌러 보세요.</p></div>'}
 <div class="card"><p class="sub">사장님이세요?</p><button class="btn s" style="margin-top:8px" data-tab="owner">사장님 모드</button></div>
@@ -376,13 +429,20 @@ else if(d.f){S.f=d.f;draw()}
 else if(d.list){S.list=d.list=='1';draw()}
 else if(d.pick){S.pick=d.pick;draw()}
 else if(d.sf){S.sf=d.sf;draw()}
+else if(d.ig){S.ig=d.ig;draw()}
 else if(d.allreal!==undefined){S.f='전체';S.list=true;go('map')}
-else if(d.sv){S.sv=d.sv;if(S.tab!="mate")go("mate");else draw()}
+else if(d.sv){S.sv=d.sv;S.pv='board';if(S.tab!="mate")go("mate");else draw()}
 else if(d.pd){S.pd=d.pd;draw()}
 else if(d.write){S.write=d.write=='1';draw();if(S.write){const i=document.querySelector('#pf input');if(i)i.focus()}}
-else if(d.join){const p=posts().find(x=>x.id==d.join);ask('같이 간다고 신청할까요?',`${p.place} · ${p.day} ${p.time}. 글쓴이가 수락하면 앱 안 대화가 열려요. 연락처는 서로 보이지 않아요.`,()=>{S.joined.push(p.id);save();draw();toast('신청했어요. 수락되면 알려 드릴게요')},'신청하기')}
-else if(d.preport)ask('이 글을 신고할까요?','운영팀이 확인하고, 문제가 있으면 글을 내려요. 신고한 사람은 알려지지 않아요.',()=>toast('신고했어요. 운영팀이 확인할게요'),'신고하기');
-else if(d.pdel)ask('이 글을 내릴까요?','내린 글은 다른 사람에게 더 이상 보이지 않아요.',()=>{S.posts=S.posts.filter(x=>x.id!=d.pdel);save();draw();toast('글을 내렸어요')},'내리기');
+else if(d.pv){S.pv=d.pv;S.dmTo=null;S.dmUid=null;draw(true)}
+else if(d.room){S.room=d.room;S.pv='room';if(isCloudId(d.room)&&CLOUD.api)CLOUD.api.watchRoom(d.room);draw(true);scrollEnd()}
+else if(d.dmto){if((S.blocked||[]).includes(d.dmto)){toast('차단한 사람이에요');return}if(d.dmuid&&d.dmuid==CLOUD.uid)return;S.dmTo=d.dmto;S.dmUid=d.dmuid||null;if(S.dmUid&&CLOUD.api)CLOUD.api.watchDm(S.dmUid);S.pv='dm';if(S.tab!='mate')S.tab='mate';draw(true);save();scrollEnd()}
+else if(d.mreport!==undefined)ask('이 메시지를 신고할까요?','운영팀이 대화 내용을 확인해요. 신고한 사람은 알려지지 않아요.',()=>{if(d.mreport&&CLOUD.api)CLOUD.api.report('message',S.room+'/'+d.mreport);toast('신고했어요. 운영팀이 확인할게요')},'신고하기');
+else if(d.dmblock)ask(`${d.dmblock} 님을 차단할까요?`,'차단하면 이 사람과의 쪽지가 지워지고 더 이상 받지 않아요.',()=>{delete S.dms[d.dmblock];S.blocked=[...(S.blocked||[]),d.dmblock];S.pv='inbox';S.dmTo=null;save();draw();toast('차단했어요')},'차단하기');
+else if(d.leave){const p=posts().find(x=>x.id==d.leave);if(mineP(p)){ask('모집 글을 내릴까요?','글과 대화방이 함께 닫혀요.',()=>{if(p.cloud)CLOUD.api.delPost(p.id);else S.posts=S.posts.filter(x=>x.id!=p.id);delete S.chats[p.id];S.pv='rooms';save();draw();toast('글을 내렸어요')},'내리기')}else ask('대화방에서 나갈까요?','신청도 함께 취소돼요.',()=>{if(p.cloud)CLOUD.api.leave(p.id);S.joined=S.joined.filter(x=>x!=p.id);delete S.chats[p.id];S.pv='rooms';save();draw();toast('대화방에서 나왔어요')},'나가기')}
+else if(d.join){const p=posts().find(x=>x.id==d.join);ask('같이 간다고 신청할까요?',`${p.place} · ${p.day} ${p.time}. 신청하면 이 모임 대화방이 바로 열려요. 연락처는 서로 보이지 않아요.`,async()=>{if(p.cloud){try{await CLOUD.api.join(p.id)}catch(e){toast('신청하지 못했어요. 모집이 끝났을 수 있어요');return}CLOUD.api.watchRoom(p.id)}S.joined.push(p.id);S.room=p.id;S.pv='room';save();draw(true);scrollEnd();toast('신청했어요. 대화방에서 인사해 보세요')},'신청하기')}
+else if(d.preport)ask('이 글을 신고할까요?','운영팀이 확인하고, 문제가 있으면 글을 내려요. 신고한 사람은 알려지지 않아요.',()=>{if(isCloudId(d.preport)&&CLOUD.api)CLOUD.api.report('post',d.preport);toast('신고했어요. 운영팀이 확인할게요')},'신고하기');
+else if(d.pdel)ask('이 글을 내릴까요?','내린 글은 다른 사람에게 더 이상 보이지 않아요.',()=>{if(isCloudId(d.pdel))CLOUD.api.delPost(d.pdel);else S.posts=S.posts.filter(x=>x.id!=d.pdel);save();draw();toast('글을 내렸어요')},'내리기');
 else if(d.q)reply(d.q);
 else if(d.ci!==undefined){const p=find(S.pick);ask(`${p.n}에 체크인할까요?`,'이름은 보이지 않고, 인원과 성비 집계에만 쓰여요.',()=>{p.ci++;S.checked.push(p.id);save();draw();toast('체크인했어요. 나갈 때 안전 귀가에서 귀가 공유를 켜 둘 수 있어요')},'체크인')}
 else if(d.gwan!==undefined){const id=S.pick,had=S.gwan.includes(id);S.gwan=had?S.gwan.filter(x=>x!=id):[...S.gwan,id];save();draw();toast(had?'괸당에서 뺐어요':'괸당에 담았어요. 새 소식이 오면 알려 드릴게요')}
@@ -398,7 +458,11 @@ else if(d.reset!==undefined)ask('처음 설정을 다시 할까요?','숙소 지
 document.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id=='pf'){const f=new FormData(e.target),g=k=>String(f.get(k)||'').trim();
 if(NO_CONTACT.test(g('title')+' '+g('memo')+' '+g('place'))){toast('연락처나 아이디는 적을 수 없어요. 신청이 오면 앱 안 대화로 이어져요');return}
-S.posts.unshift({id:'u'+Date.now(),day:g('day'),time:g('time'),r:g('r'),place:g('place'),title:g('title'),memo:g('memo'),max:+g('max'),cur:1,ago:null});S.write=false;S.pd='전체';save();draw();toast('모집 글을 올렸어요');return}
+const np={day:g('day'),time:g('time'),r:g('r'),place:g('place'),title:g('title'),memo:g('memo'),max:+g('max')};
+if(CLOUD.ready){CLOUD.api.addPost(np).then(id=>{S.joined.push(id);save()}).catch(()=>toast('올리지 못했어요. 잠시 뒤 다시 해 주세요'))}else S.posts.unshift({id:'u'+Date.now(),...np,cur:1,ago:null});S.write=false;S.pd='전체';save();draw();toast('모집 글을 올렸어요. 글마다 대화방이 열려요');return}
+if(e.target.id=='cf'||e.target.id=='df'){const i=e.target.querySelector('input'),t=i.value.trim();if(!t)return;
+if(NO_CONTACT.test(t)){toast('연락처나 아이디는 보낼 수 없어요. 앱 안에서 이야기해 주세요');return}
+if(e.target.id=='cf')sendRoom(S.room,t);else sendDm(S.dmTo,t);const n=document.querySelector('.send input');if(n)n.focus();return}
 const q=$('q');if(q&&q.value.trim())reply(q.value.trim())});
 $('fab').onclick=()=>go('safe');
 function draw(focus){const st=S.step<3||S.step==9;
@@ -413,8 +477,44 @@ if(hs=='party'){S.sv='party'}
 if(hs=='course'){S.step=(S.step>=1&&S.step!=9)?1:0;S.tab='home'}
 if(hs=='result'){if(S.step>=3&&S.step!=9){S.tab='home';history.replaceState(null,'','#home');S.alt=0;setTimeout(()=>loadThen(),0)}else S.step=(S.step>=1&&S.step!=9)?1:0}
 if(['home','map','story','mate','gwan','detail','safe','owner','party'].includes(hs)||(hs.startsWith('live-')&&find(hs.slice(5)))){if(S.step<3||S.step==9)S.step=3;if(hs=='detail'||hs=='map')S.pick='a';if(hs.startsWith('live-')){S.pick=hs.slice(5);S.tab='detail'}S.tab=hs.startsWith('live-')?'detail':hs=='party'?'mate':hs}
+window.JD={CLOUD,S,draw,me,rooms,isCloudId,scrollEnd};
 draw();pull();setInterval(pull,60000);
 }
+</script>
+<script type="module">
+/* 파티원 모집 글·대화방·쪽지 실시간 연결 (Firebase Firestore + 익명 로그인).
+   firebaseConfig는 공개용 설정값이다. 누가 무엇을 읽고 쓰는지는 firestore.rules가 막는다. */
+const {CLOUD,S,draw,me,rooms,isCloudId,scrollEnd}=window.JD;
+const V_='10.12.2',B_=`https://www.gstatic.com/firebasejs/${V_}/`;
+const cfg={apiKey:"AIzaSyDh7XOM95ZIveE22c0j_rJNNIlp4b9sVT4",authDomain:"jeju-dopamine.firebaseapp.com",projectId:"jeju-dopamine",storageBucket:"jeju-dopamine.firebasestorage.app",messagingSenderId:"74560192188",appId:"1:74560192188:web:a45cf8fed1bb14f5bc9ab9"};
+const fail=e=>{CLOUD.err=String(e&&e.code||e);console.warn('실시간 연결 실패',e);if(S.tab=='mate'&&!S.write)draw()};
+try{
+const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged},F]=await Promise.all([import(B_+'firebase-app.js'),import(B_+'firebase-auth.js'),import(B_+'firebase-firestore.js')]);
+const {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,runTransaction}=F;
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const ms=v=>v&&v.toMillis?v.toMillis():Date.now();
+const raw=id=>String(id).replace(/^c_/,'');
+/* 다시 그릴 때 입력 중인 글자와 커서를 지킨다 */
+const rd=()=>{if(S.tab!='mate'||S.write)return;const a=document.activeElement,id=a&&a.id,v=a&&a.value,l=document.querySelector('.msgs'),end=!l||l.scrollHeight-l.scrollTop-l.clientHeight<80;draw();if(id){const n=document.getElementById(id);if(n){if(v!=null)n.value=v;n.focus()}}if(end)scrollEnd()};
+const W={};const watch=(k,q,fn)=>{if(W[k])return;W[k]=onSnapshot(q,s=>{fn(s);rd()},e=>{delete W[k];if(e.code!='permission-denied')console.warn(k,e)})};
+onAuthStateChanged(auth,u=>{if(!u)return;CLOUD.uid=u.uid;CLOUD.ready=true;CLOUD.err=null;
+ watch('posts',query(collection(db,'posts'),orderBy('at','desc'),limit(60)),s=>{CLOUD.posts=s.docs.map(x=>({...x.data(),id:'c_'+x.id,cloud:1,at:ms(x.data().at)}))});
+ watch('dms',query(collection(db,'dms'),where('members','array-contains',u.uid)),s=>{CLOUD.dms=s.docs.map(x=>{const d=x.data(),o=d.members.find(m=>m!=u.uid);return {id:x.id,other:o,nick:(d.nicks||{})[o]||'혼술러',last:d.last,lastBy:d.lastBy,at:ms(d.at)}})});
+ rooms().filter(p=>p.cloud).forEach(p=>CLOUD.api.watchRoom(p.id));if(S.pv=='room'&&isCloudId(S.room))CLOUD.api.watchRoom(S.room);if(S.dmUid)CLOUD.api.watchDm(S.dmUid);
+ if(S.tab=='mate'&&!S.write)draw()});
+CLOUD.api={
+ addPost:async p=>{const r=await addDoc(collection(db,'posts'),{...p,author:CLOUD.uid,nick:me(),cnt:1,at:serverTimestamp()});return 'c_'+r.id},
+ delPost:id=>deleteDoc(doc(db,'posts',raw(id))),
+ join:id=>runTransaction(db,async tx=>{const pr=doc(db,'posts',raw(id)),ps=await tx.get(pr);if(!ps.exists())throw 'gone';const d=ps.data();if(d.cnt>=d.max)throw 'full';tx.set(doc(db,'posts',raw(id),'members',CLOUD.uid),{nick:me(),at:serverTimestamp()});tx.update(pr,{cnt:d.cnt+1})}),
+ leave:id=>runTransaction(db,async tx=>{const pr=doc(db,'posts',raw(id)),ps=await tx.get(pr);if(!ps.exists())return;tx.delete(doc(db,'posts',raw(id),'members',CLOUD.uid));tx.update(pr,{cnt:Math.max(1,ps.data().cnt-1)})}),
+ watchRoom:id=>watch('room:'+id,query(collection(db,'posts',raw(id),'messages'),orderBy('at'),limit(300)),s=>{CLOUD.msgs[id]=s.docs.map(x=>({id:x.id,n:x.data().nick,uid:x.data().uid,t:x.data().t,ts:ms(x.data().at)}))}),
+ sendRoom:(id,t)=>addDoc(collection(db,'posts',raw(id),'messages'),{uid:CLOUD.uid,nick:me(),t,at:serverTimestamp()}),
+ watchDm:o=>{const pid=[CLOUD.uid,o].sort().join('_');watch('dm:'+pid,query(collection(db,'dms',pid,'messages'),orderBy('at'),limit(300)),s=>{CLOUD.dmMsgs[pid]=s.docs.map(x=>({id:x.id,n:x.data().nick,uid:x.data().uid,t:x.data().t,ts:ms(x.data().at)}))})},
+ sendDm:async(o,nick,t)=>{const pid=[CLOUD.uid,o].sort().join('_');await setDoc(doc(db,'dms',pid),{members:[CLOUD.uid,o].sort(),nicks:{[CLOUD.uid]:me(),[o]:nick},last:t.slice(0,60),lastBy:CLOUD.uid,at:serverTimestamp()},{merge:true});await addDoc(collection(db,'dms',pid,'messages'),{uid:CLOUD.uid,nick:me(),t,at:serverTimestamp()});CLOUD.api.watchDm(o)},
+ report:(kind,target)=>addDoc(collection(db,'reports'),{kind,target:String(target),by:CLOUD.uid,at:serverTimestamp()}).catch(()=>{})
+};
+await signInAnonymously(auth).catch(fail);
+}catch(e){fail(e)}
 </script>
 </body>
 </html>
