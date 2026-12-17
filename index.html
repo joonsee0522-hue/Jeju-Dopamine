@@ -29,8 +29,13 @@ nav.tabs button.on{color:var(--or);font-weight:800}
 .btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;background:var(--or);color:var(--dk)}
 .btn.s{background:var(--bg3);color:var(--ink)}
 .btn.p{background:var(--pk);color:var(--dk)}
+.top{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}
+.back{border:0;background:var(--bg2);border-radius:12px;padding:8px 12px;font-weight:800}
 .mate{background:linear-gradient(135deg,#FF6A13,#FF8A3D);color:var(--dk);border-radius:20px;padding:14px 16px;margin-top:6px}
 .mate p{margin:6px 0 10px;font-size:14px}
+.mate .acts2{display:flex;gap:6px;margin-top:10px}
+.mate .acts2 button{border:0;border-radius:12px;padding:8px 12px;font-weight:800;background:var(--dk);color:#FFE3D1}
+.mate .acts2 button+button{background:#2a120622;color:var(--dk)}
 .course{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .course div{background:#2a120618;border:1px solid #2a120633;border-radius:12px;padding:6px 8px;font-size:12px}
 .course b{display:block}
@@ -49,8 +54,9 @@ nav.tabs button.on{color:var(--or);font-weight:800}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;transform:translate(-50%,-100%);width:26px;height:26px;border-radius:50% 50% 50% 0;rotate:-45deg;border:2px solid var(--bg);padding:0}
 .rl{position:absolute;font-size:11px;font-weight:800;color:var(--dk);background:#fbf3ecdd;border-radius:6px;padding:1px 6px;white-space:nowrap}
-.sheet{background:var(--bg2);border-radius:16px;padding:12px 14px;margin-top:10px}
-.hero{height:170px;border-radius:18px;background:linear-gradient(#3b1d14,#5a2a18);margin:-4px 0 14px;position:relative;overflow:hidden}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.hero{height:170px;border-radius:18px;background:linear-gradient(#3b1d14,#5a2a18);margin:0 0 14px;position:relative;overflow:hidden}
 .hero i{position:absolute;bottom:0;left:0;right:0;height:50px;background:#2a120a}
 .hero b{position:absolute;left:50%;top:40px;width:70px;height:56px;margin-left:-35px;background:var(--ye);border-radius:6px;box-shadow:0 0 60px 20px #ffc04d55}
 .now{background:var(--bg2);border-radius:16px;padding:12px 14px;margin:12px 0}
@@ -64,83 +70,157 @@ dd{margin:0}
 .msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px}
 .msg.m{background:var(--bg2);align-self:flex-start;border-top-left-radius:4px}
 .msg.u{background:var(--or);color:var(--dk);align-self:flex-end;border-top-right-radius:4px}
+.msg button{margin-top:8px}
 .ask{display:flex;gap:6px;margin-top:12px}
 .ask input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit}
 .card{background:var(--bg2);border-radius:16px;padding:12px 14px;margin-top:10px}
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .big button{border:0;border-radius:14px;padding:18px 0;font-weight:800;color:var(--dk)}
+.big button.on{outline:3px solid var(--ink);outline-offset:2px}
 .stack{display:grid;gap:8px;margin-top:14px}
 .start{display:flex;flex-direction:column;gap:12px}
 .note{color:var(--soft);font-size:12px;text-align:center;margin-top:16px}
+.empty{background:var(--bg2);border-radius:16px;padding:18px;text-align:center;margin-top:10px}
+.empty p{margin-bottom:10px;color:var(--soft)}
+.on-state{background:#3a2a30;border:1px solid var(--pk);border-radius:14px;padding:12px 14px;margin-top:12px}
+#toast{position:absolute;left:16px;right:16px;bottom:140px;background:var(--ink);color:var(--dk);border-radius:14px;padding:12px 14px;font-weight:600;display:none;z-index:5}
+#toast.show{display:block}
+#modal{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:6}
+#modal.show{display:flex}
+#modal .box{background:var(--bg2);width:100%;border-radius:22px 22px 0 0;padding:20px 18px 26px}
+#modal .box p{margin:8px 0 16px;color:var(--soft)}
+#modal .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
 <div id="app">
-<main id="main"></main>
-<button class="fab" id="fab" onclick="go('safe')">안전 귀가</button>
-<nav class="tabs" id="tabs"></nav>
+<main id="main" tabindex="-1"></main>
+<button class="fab" id="fab">안전 귀가</button>
+<nav class="tabs" id="tabs" aria-label="아래쪽 탭"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><h2 id="mt"></h2><p id="mb"></p><div class="two"><button class="btn s" id="mno">취소</button><button class="btn" id="myes">확인</button></div></div></div>
 </div>
 <script>
+{
 const P=[
-{id:'a',n:'혼술바 A',k:'bar',r:'구제주',lv:'적당',ci:12,seat:3,m:48,news:'오늘 21시 제주 막걸리 시음',d:'도보 8분',x:205,y:120,intro:'사장님이 고른 제주 술과 조용한 음악, 바 자리 10석',tag:'혼자 오는 손님 많음',hour:'19:00 ~ 02:00 · 월요일 휴무',sul:'한라산 소주 · 제주 막걸리 · 수제 맥주'},
-{id:'b',n:'게스트하우스 B',k:'gh',r:'제주시 서쪽',lv:'북적',ci:18,seat:2,m:44,news:'오늘 21시 거실 파티 · 신청 14명',d:'버스 20분',x:80,y:190,intro:'바다가 보이는 거실에서 저녁마다 이야기 모임',tag:'파티 있음',hour:'체크인 16:00 · 파티 21:00',sul:'제주 막걸리 · 감귤 맥주'},
-{id:'c',n:'혼술바 C',k:'bar',r:'제주시 서쪽',lv:'한산',ci:3,seat:7,m:0,news:'바 자리 위주, 조용한 음악',d:'택시 12분',x:60,y:220,intro:'창가 바 자리에서 노을 뒤 한잔',tag:'조용한 바 자리',hour:'18:00 ~ 01:00 · 화요일 휴무',sul:'한라산 소주 · 위스키'},
-{id:'d',n:'게스트하우스 D',k:'gh',r:'제주시 동쪽',lv:'적당',ci:9,seat:4,m:55,news:'금요일 바비큐 파티 신청 받아요',d:'택시 35분',x:320,y:150,intro:'함덕 해변 앞 8인실 게스트하우스',tag:'바비큐',hour:'체크인 15:00',sul:'제주 막걸리'},
-{id:'e',n:'혼술바 E',k:'bar',r:'신제주',lv:'북적',ci:21,seat:0,m:52,news:'오늘 만석, 22시 이후 자리 나요',d:'택시 25분',x:150,y:150,intro:'노형동 골목 칵테일 바',tag:'칵테일',hour:'19:00 ~ 03:00',sul:'제주 감귤 칵테일'},
-{id:'f',n:'게스트하우스 F',k:'gh',r:'서귀포시',lv:'한산',ci:2,seat:6,m:0,news:'조용히 쉬기 좋은 날',d:'택시 50분',x:190,y:300,intro:'서귀포 올레 시장 근처 4인실',tag:'조용한 숙소',hour:'체크인 16:00',sul:'-'},
-{id:'g',n:'혼술바 G',k:'bar',r:'서귀포시',lv:'적당',ci:8,seat:4,m:50,news:'오늘 재즈 플레이리스트',d:'택시 55분',x:240,y:290,intro:'서귀포 시내 작은 재즈 바',tag:'재즈',hour:'19:00 ~ 01:00',sul:'한라산 소주 · 수제 맥주'}];
+{id:'a',n:'혼술바 A',k:'bar',r:'구제주',lv:'적당',ci:12,seat:3,m:48,news:'오늘 21시 제주 막걸리 시음',d:'도보 8분',x:205,y:120,intro:'사장님이 고른 제주 술과 조용한 음악, 바 자리 10석',tag:'혼자 오는 손님 많음',hour:'19:00 ~ 02:00 · 월요일 휴무',sul:'한라산 소주 · 제주 막걸리 · 수제 맥주',party:0,quiet:0},
+{id:'b',n:'게스트하우스 B',k:'gh',r:'제주시 서쪽',lv:'북적',ci:18,seat:2,m:44,news:'오늘 21시 거실 파티 · 신청 14명',d:'버스 20분',x:80,y:190,intro:'바다가 보이는 거실에서 저녁마다 이야기 모임',tag:'파티 있음',hour:'체크인 16:00 · 파티 21:00',sul:'제주 막걸리 · 감귤 맥주',party:1,quiet:0},
+{id:'c',n:'혼술바 C',k:'bar',r:'제주시 서쪽',lv:'한산',ci:3,seat:7,m:0,news:'바 자리 위주, 조용한 음악',d:'택시 12분',x:60,y:220,intro:'창가 바 자리에서 노을 뒤 한잔',tag:'조용한 바 자리',hour:'18:00 ~ 01:00 · 화요일 휴무',sul:'한라산 소주 · 위스키',party:0,quiet:1},
+{id:'d',n:'게스트하우스 D',k:'gh',r:'제주시 동쪽',lv:'적당',ci:9,seat:4,m:55,news:'금요일 바비큐 파티 신청 받아요',d:'택시 35분',x:320,y:150,intro:'함덕 해변 앞 8인실 게스트하우스',tag:'바비큐',hour:'체크인 15:00',sul:'제주 막걸리',party:1,quiet:0},
+{id:'e',n:'혼술바 E',k:'bar',r:'신제주',lv:'북적',ci:21,seat:0,m:52,news:'오늘 만석, 22시 이후 자리 나요',d:'택시 25분',x:150,y:150,intro:'노형동 골목 칵테일 바',tag:'칵테일',hour:'19:00 ~ 03:00',sul:'제주 감귤 칵테일',party:0,quiet:0},
+{id:'f',n:'게스트하우스 F',k:'gh',r:'서귀포시',lv:'한산',ci:2,seat:6,m:0,news:'조용히 쉬기 좋은 날',d:'택시 50분',x:190,y:300,intro:'서귀포 올레 시장 근처 4인실',tag:'조용한 숙소',hour:'체크인 16:00',sul:'없음',party:0,quiet:1},
+{id:'g',n:'혼술바 G',k:'bar',r:'서귀포시',lv:'적당',ci:8,seat:4,m:50,news:'오늘 재즈 플레이리스트',d:'택시 55분',x:240,y:290,intro:'서귀포 시내 작은 재즈 바',tag:'재즈',hour:'19:00 ~ 01:00',sul:'한라산 소주 · 수제 맥주',party:0,quiet:1}];
 const LV={'한산':'var(--mi)','적당':'var(--ye)','북적':'var(--or)'};
 const R=['제주시 동쪽','제주시 서쪽','신제주','구제주','서귀포시'];
-let S={step:0,region:'제주시 서쪽',tab:'home',f:'전체',gwan:['c'],pick:null,chat:[['m','혼저 옵서! 오늘 밤 궁금한 걸 물어봐요. 가게 분위기, 코스, 귀가 방법까지 챙겨 드릴게요.']],owner:'적당',seats:3};
+const TASTE=['조용한 바 자리','이야기 나누기','게하 파티'];
+const KEY='jeju-dopamine-v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const S=Object.assign({step:0,region:'제주시 서쪽',taste:[],gwan:['c'],share:false,checked:[]},saved,{tab:'home',from:'home',f:'전체',sf:'전체',list:false,pick:null,alt:0,
+chat:[['m','혼저 옵서! 오늘 밤 궁금한 걸 물어봐요. 가게 분위기, 코스, 귀가 방법까지 챙겨 드릴게요.']],owner:'적당',seats:3,ownerNews:''});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({step:S.step,region:S.region,taste:S.taste,gwan:S.gwan,share:S.share,checked:S.checked}))}catch(e){}};
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=id=>P.find(p=>p.id==id);
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)};
+const ask=(t,b,yes,ok='확인')=>{$('mt').textContent=t;$('mb').textContent=b;$('myes').textContent=ok;$('modal').classList.add('show');$('myes').onclick=()=>{close_();yes()};$('mno').onclick=close_;$('myes').focus()};
+const close_=()=>$('modal').classList.remove('show');
 const ic=p=>`<span class="ic" style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${p.k=='bar'?'바':'게'}</span>`;
-const item=p=>`<button class="pl" onclick="open_('${p.id}')">${ic(p)}<span><b>${p.n}</b><small>${p.r} · ${p.d}</small><small class="news">${p.news}</small></span><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span></button>`;
+const item=p=>`<button class="pl" data-open="${p.id}">${ic(p)}<span><b>${p.n}</b><small>${p.r} · ${p.d}</small><small class="news">${esc(p.news)}</small></span><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span></button>`;
+const score=p=>({'적당':3,'한산':1,'북적':2}[p.lv])+(S.taste.includes('조용한 바 자리')&&p.quiet?3:0)+(S.taste.includes('게하 파티')&&p.party?3:0)+(S.taste.includes('이야기 나누기')&&p.k=='gh'?1:0);
+const ranked=r=>P.filter(p=>p.r==r).sort((a,b)=>score(b)-score(a));
+const backbar=t=>`<div class="top"><button class="back" data-back>‹ 뒤로</button><span class="sub">${t}</span></div>`;
 const V={
 start(){const st=[
-`<h1>혼저 옵서,<br>혼술 헙서</h1><p class="sub">혼자 온 제주의 밤, 들어가도 괜찮은 곳을 먼저 보여 드릴게요.</p><p>술이 있는 곳을 안내해서, 만 19세 이상만 쓸 수 있어요.</p><button class="btn" onclick="S.step=1;draw()">만 19세 이상이에요</button><button class="btn s">아직 아니에요</button>`,
-`<h2>오늘 어디서 묵어요?</h2>${R.map(r=>`<button class="btn s" onclick="S.region='${r}';S.step=2;draw()">${r}</button>`).join('')}`,
-`<h2>오늘 밤은 어떤 분위기가 좋아요?</h2><p class="sub">여러 개 골라도 돼요</p><div class="row">${['조용한 바 자리','이야기 나누기','게하 파티'].map(t=>`<button class="chip" onclick="this.classList.toggle('on')">${t}</button>`).join('')}</div><button class="btn" onclick="S.step=3;S.tab='home';draw()">오늘 밤 보러 가기</button>`][S.step];
-return `<div class="start" style="padding-top:40px">${st}</div>`},
-home(){const list=P.filter(p=>p.r==S.region);
-return `<h1 style="color:var(--or)">제주 도파민</h1><p class="sub">오늘 밤 · 숙소 ${S.region}</p>
-<div class="stories">${P.slice(0,6).map(p=>`<button class="st" onclick="open_('${p.id}')"><div class="ring"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${p.n.slice(-1)}</span></div>${p.n}</button>`).join('')}</div>
-<div class="row">${R.map(r=>`<button class="chip ${r==S.region?'on':''}" onclick="S.region='${r}';draw()">${r}</button>`).join('')}</div>
-<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! 지금 딱 적당히 붐비는 곳부터 가 볼까요? 21시 이후엔 버스가 줄어서 돌아오는 택시도 알려 드릴게요.</p><div class="course"><div><b>20:00</b>고기국수 저녁</div><div><b>21:00</b>${(list[0]||P[0]).n}</div><div><b>23:30</b>택시 귀가</div></div></div>
-<div class="sec"><h3>지금 분위기 좋은 곳</h3><span class="sub">3분 전 갱신</span></div>${list.map(item).join('')}<p class="note">가게 이름과 숫자는 예시입니다.</p>`},
-map(){const list=P.filter(p=>S.f=='전체'||(S.f=='혼술바'&&p.k=='bar')||(S.f=='게스트하우스'&&p.k=='gh'));
-return `<h2>지금 제주의 밤</h2><div class="row">${['전체','혼술바','게스트하우스'].map(t=>`<button class="chip ${t==S.f?'on':''}" onclick="S.f='${t}';draw()">${t}</button>`).join('')}</div>
-<div class="map"><svg viewBox="0 0 380 360"><path d="M30 210 C30 140 110 100 200 98 C290 96 360 135 360 190 C360 255 290 300 195 305 C105 310 30 280 30 210Z" fill="#3a4a3a" stroke="#5f7a5f" stroke-width="3"/><ellipse cx="195" cy="200" rx="34" ry="22" fill="#56695a"/></svg>
+`<h1>혼저 옵서,<br>혼술 헙서</h1><p class="sub">혼자 온 제주의 밤, 들어가도 괜찮은 곳을 먼저 보여 드릴게요.</p><p>술이 있는 곳을 안내해서, 만 19세 이상만 쓸 수 있어요.</p><button class="btn" data-step="1">만 19세 이상이에요</button><button class="btn s" data-step="9">아직 아니에요</button>`,
+`<p class="sub">2 / 3</p><h2>오늘 어디서 묵어요?</h2>${R.map(r=>`<button class="btn ${r==S.region?'':'s'}" data-region="${r}">${r}</button>`).join('')}<button class="back" data-step="0">‹ 이전</button>`,
+`<p class="sub">3 / 3</p><h2>오늘 밤은 어떤 분위기가 좋아요?</h2><p class="sub">여러 개 골라도 돼요. 고른 분위기를 먼저 보여 드려요.</p><div class="row">${TASTE.map(t=>`<button class="chip ${S.taste.includes(t)?'on':''}" data-taste="${t}" aria-pressed="${S.taste.includes(t)}">${t}</button>`).join('')}</div><button class="btn" data-step="3">오늘 밤 보러 가기</button><button class="back" data-step="1">‹ 이전</button>`];
+if(S.step==9)return `<div class="start" style="padding-top:40px"><h2>아쉽지만 지금은<br>함께할 수 없어요</h2><p class="sub">제주 도파민은 술이 있는 곳을 안내해서 만 19세 이상만 쓸 수 있어요. 낮의 제주도 멋져요!</p><button class="back" data-step="0">‹ 처음으로</button></div>`;
+return `<div class="start" style="padding-top:40px">${st[S.step]}</div>`},
+home(){const list=ranked(S.region),c=list[S.alt%Math.max(1,list.length)];
+return `<h1 style="color:var(--or)">제주 도파민</h1><p class="sub">오늘 밤 · 숙소 ${S.region}${S.taste.length?' · '+S.taste.join(', '):''}</p>
+<div class="stories" aria-label="오늘 소식이 있는 가게">${P.slice(0,6).map(p=>`<button class="st" data-open="${p.id}"><div class="ring"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${p.n.slice(-1)}</span></div>${p.n}</button>`).join('')}</div>
+<div class="row">${R.map(r=>`<button class="chip ${r==S.region?'on':''}" data-region-h="${r}">${r}</button>`).join('')}</div>
+${c?`<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! ${c.lv=='북적'?'지금 조금 북적이지만':'지금 '+c.lv+'한'} ${c.n}부터 가 볼까요? 21시 이후엔 버스가 줄어서 돌아오는 택시도 알려 드릴게요.</p><div class="course"><div><b>20:00</b>고기국수 저녁</div><div><b>21:00</b>${c.n}</div><div><b>23:30</b>택시 귀가</div></div><div class="acts2"><button data-open="${c.id}">이 코스로 갈래요</button><button data-alt>다른 코스 보여 줘</button></div></div>`:''}
+<div class="sec"><h3>지금 분위기 좋은 곳</h3><span class="sub">3분 전 갱신</span></div>
+${list.length?list.map(item).join(''):`<div class="empty"><p>이 지역엔 아직 불 켜진 곳이 없어요.</p><button class="btn s" data-tab="map">다른 지역 지도로 보기</button></div>`}<p class="note">가게 이름과 숫자는 예시입니다.</p>`},
+map(){const ok=p=>S.f=='전체'||(S.f=='혼술바'&&p.k=='bar')||(S.f=='게스트하우스'&&p.k=='gh')||(S.f=='파티 있음'&&p.party);const list=P.filter(ok);
+const pick=S.pick&&ok(find(S.pick))?find(S.pick):null;
+return `<h2>지금 제주의 밤</h2><div class="row">${['전체','혼술바','게스트하우스','파티 있음'].map(t=>`<button class="chip ${t==S.f?'on':''}" data-f="${t}">${t}</button>`).join('')}</div>
+<div class="row" style="margin-top:0"><button class="chip ${S.list?'':'on'}" data-list="0">지도로 보기</button><button class="chip ${S.list?'on':''}" data-list="1">목록으로 보기</button></div>
+${S.list?(list.length?list.map(item).join(''):'<div class="empty"><p>조건에 맞는 가게가 없어요.</p></div>'):`<div class="map"><svg viewBox="0 0 380 360" aria-hidden="true"><path d="M30 210 C30 140 110 100 200 98 C290 96 360 135 360 190 C360 255 290 300 195 305 C105 310 30 280 30 210Z" fill="#3a4a3a" stroke="#5f7a5f" stroke-width="3"/><ellipse cx="195" cy="200" rx="34" ry="22" fill="#56695a"/></svg>
 <span class="rl" style="left:18px;top:240px">제주시 서쪽</span><span class="rl" style="left:120px;top:162px">신제주</span><span class="rl" style="left:186px;top:76px">구제주</span><span class="rl" style="left:290px;top:168px">제주시 동쪽</span><span class="rl" style="left:178px;top:316px">서귀포시</span>
-${list.map(p=>`<button class="pin" style="left:${p.x}px;top:${p.y}px;background:${LV[p.lv]}" onclick="S.pick='${p.id}';draw()"></button>`).join('')}</div>
-${S.pick?item(P.find(p=>p.id==S.pick)):''}`},
-detail(){const p=P.find(x=>x.id==S.pick);
-return `<div class="hero"><b></b><i></i></div><h1>${p.n}</h1><div class="row"><span class="chip">${p.k=='bar'?'혼술바':'게스트하우스'}</span><span class="chip">${p.r}</span><span class="chip">${p.tag}</span></div>
-<div class="now"><p class="sub">지금 분위기 · 체크인 ${p.ci}명</p><p style="margin-top:6px"><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span> <b>자리 ${p.seat}석 남았어요</b></p>
-${p.ci>=5?`<div class="bar"><i style="width:${p.m}%;background:var(--or)"></i><i style="flex:1;background:var(--pk)"></i></div><p class="sub" style="margin-top:4px">성비 · ${Math.abs(p.m-50)<8?'비슷해요':p.m>50?'남성 많아요':'여성 많아요'}</p>`:''}</div>
-<dl><div><dt>오늘 소식</dt><dd>${p.news}</dd></div><div><dt>소개</dt><dd>${p.intro}</dd></div><div><dt>주소</dt><dd>${p.r} (예시 주소)</dd></div><div><dt>연락처</dt><dd>064-000-0000 (예시)</dd></div><div><dt>영업</dt><dd>${p.hour}</dd></div><div><dt>제주 술</dt><dd>${p.sul}</dd></div></dl>
-<div class="acts"><button class="btn s" onclick="p_ci()">체크인</button><button class="btn" style="background:#03C75A;color:#fff">네이버 예약</button><button class="btn s" onclick="S.gwan.includes('${p.id}')||S.gwan.push('${p.id}')">괸당에 담기</button><button class="btn s">길찾기</button></div>`},
-story(){return `<h2>오늘 올라온 소식</h2><p class="sub">제휴 가게가 직접 연결한 계정의 스토리만 모아요.</p>${P.map(p=>`<div class="card"><p class="sub">${p.n} · ${p.r}</p><p style="margin:4px 0 8px">${p.news}</p><button class="btn s" onclick="open_('${p.id}')">가게 보기</button></div>`).join('')}`},
-mate(){return `<h2>도파민 메이트</h2><div class="chat">${S.chat.map(([w,t])=>`<div class="msg ${w}">${t}</div>`).join('')}</div>
-<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','막차 언제야?','비 오면 어디 가?'].map(q=>`<button class="chip">${q}</button>`).join('')}</div>
-<div class="ask"><input id="q" placeholder="메이트에게 물어보기"><button class="btn">보내기</button></div>`},
-gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>${S.gwan.map(id=>item(P.find(p=>p.id==id))).join('')}<button class="btn s" style="margin-top:20px" onclick="go('owner')">사장님 모드</button>`},
-safe(){return `<h2>안전하게 돌아가요</h2><p class="sub" style="margin-top:6px">지금 위치를 친구에게 보낼까요? 숙소에 도착하면 자동으로 알려 줘요.</p>
-<div class="stack"><button class="btn p">친구에게 귀가 공유</button><button class="btn s">택시 부르기</button><button class="btn s">대리 부르기</button><button class="btn s">불편한 일 알리기</button></div><p class="sub" style="margin-top:16px">위급하면 112(경찰), 119(구급)에 바로 전화하세요.</p>`},
-owner(){return `<h2>우리 가게 창불 켜기</h2><p class="sub">지금 분위기를 눌러 주세요. 손님 화면에 바로 보여요.</p>
-<div class="big">${['한산','적당','북적'].map(l=>`<button style="background:${LV[l]};${S.owner==l?'outline:3px solid #fff':''}" onclick="S.owner='${l}';draw()">${l}</button>`).join('')}</div>
-<p>남은 자리 <button class="chip" onclick="S.seats=Math.max(0,S.seats-1);draw()">−</button> ${S.seats}석 <button class="chip" onclick="S.seats++;draw()">+</button></p>
-<div class="ask"><input placeholder="오늘 소식 (예: 21시 막걸리 시음)"></div><button class="btn" style="margin-top:12px;width:100%">알리기</button>`}
+${list.map(p=>`<button class="pin" style="left:${p.x}px;top:${p.y}px;background:${LV[p.lv]}" data-pick="${p.id}" aria-label="${p.n}, ${p.lv}"></button>`).join('')}</div>
+<div class="legend"><span><i style="background:var(--mi)"></i>한산</span><span><i style="background:var(--ye)"></i>적당</span><span><i style="background:var(--or)"></i>북적</span><span>· 지역 위치만 나타낸 그림</span></div>
+${pick?item(pick):'<p class="sub" style="margin-top:10px">핀을 누르면 가게가 보여요.</p>'}`}`},
+detail(){const p=find(S.pick),g=S.gwan.includes(p.id),ci=S.checked.includes(p.id);
+return `${backbar(p.r)}<div class="hero"><b></b><i></i></div><h1>${p.n}</h1><div class="row"><span class="chip">${p.k=='bar'?'혼술바':'게스트하우스'}</span><span class="chip">${p.r}</span><span class="chip">${p.tag}</span></div>
+<div class="now"><p class="sub">지금 분위기 · ${p.t||'21:09'} 사장님이 알려 줬어요 · 체크인 ${p.ci}명</p><p style="margin-top:6px"><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span> <b>${p.seat?'자리 '+p.seat+'석 남았어요':'지금은 자리가 없어요'}</b></p>
+${p.ci>=5?`<div class="bar"><i style="width:${p.m}%;background:var(--or)"></i><i style="flex:1;background:var(--pk)"></i></div><p class="sub" style="margin-top:4px">성비 · ${Math.abs(p.m-50)<8?'비슷해요':p.m>50?'남성 많아요':'여성 많아요'} (익명 체크인 기준)</p>`:'<p class="sub" style="margin-top:6px">체크인이 5명 미만이라 성비는 보여 주지 않아요.</p>'}</div>
+<dl><div><dt>오늘 소식</dt><dd>${esc(p.news)}</dd></div><div><dt>소개</dt><dd>${p.intro}</dd></div><div><dt>주소</dt><dd>${p.r} (예시 주소)</dd></div><div><dt>연락처</dt><dd>064-000-0000 (예시)</dd></div><div><dt>영업</dt><dd>${p.hour}</dd></div><div><dt>제주 술</dt><dd>${p.sul}</dd></div></dl>
+<div class="acts"><button class="btn ${ci?'s':''}" data-ci ${ci?'disabled':''}>${ci?'체크인했어요':'체크인'}</button><button class="btn" style="background:#03C75A;color:#fff" data-ext="네이버 예약">네이버 예약</button><button class="btn s" data-gwan>${g?'괸당에서 빼기':'괸당에 담기'}</button><button class="btn s" data-ext="길찾기">길찾기</button></div>`},
+story(){const list=P.filter(p=>S.sf=='전체'||p.r==S.sf);
+return `<h2>오늘 올라온 소식</h2><p class="sub">제휴 가게가 직접 연결한 계정의 스토리만 모아요.</p><div class="row">${['전체',...R].map(r=>`<button class="chip ${r==S.sf?'on':''}" data-sf="${r}">${r}</button>`).join('')}</div>
+${list.map((p,i)=>`<div class="card"><p class="sub">${p.n} · ${p.r} · ${(i+1)*7}분 전</p><p style="margin:4px 0 8px">${esc(p.news)}</p><button class="btn s" data-open="${p.id}">가게 보기</button></div>`).join('')}`},
+mate(){return `<h2>도파민 메이트</h2><div class="chat" aria-live="polite">${S.chat.map(([w,t,id])=>`<div class="msg ${w}">${esc(t)}${id?`<br><button class="btn s" data-open="${id}">가게 보기</button>`:''}</div>`).join('')}</div>
+<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','막차 언제야?','비 오면 어디 가?'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
+<form class="ask" id="askf"><input id="q" placeholder="메이트에게 물어보기" aria-label="메이트에게 물어보기" autocomplete="off"><button class="btn">보내기</button></form>`},
+gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>
+${S.gwan.length?S.gwan.map(id=>item(find(id))).join(''):'<div class="empty"><p>아직 괸당이 없어요. 마음에 드는 가게에서 "괸당에 담기"를 눌러 보세요.</p></div>'}
+<div class="card"><p class="sub">사장님이세요?</p><button class="btn s" style="margin-top:8px" data-tab="owner">사장님 모드</button></div>
+<div class="card"><p class="sub">숙소 지역이나 취향이 바뀌었나요?</p><button class="btn s" style="margin-top:8px" data-reset>처음 설정 다시 하기</button></div>`},
+safe(){return `${backbar('안전 귀가')}<h2>안전하게 돌아가요</h2><p class="sub" style="margin-top:6px">지금 위치를 친구에게 보낼까요? 숙소에 도착하면 자동으로 알려 줘요.</p>
+${S.share?'<div class="on-state"><b>귀가 공유가 켜져 있어요</b><p class="sub">숙소에 도착하면 꺼져요.</p><button class="btn s" style="margin-top:8px" data-share-off>지금 끄기</button></div>':''}
+<div class="stack">${S.share?'':'<button class="btn p" data-share>친구에게 귀가 공유</button>'}<button class="btn s" data-ext="택시 앱">택시 부르기</button><button class="btn s" data-ext="대리운전 앱">대리 부르기</button><button class="btn s" data-report>불편한 일 알리기</button></div><p class="sub" style="margin-top:16px">위급하면 112(경찰), 119(구급)에 바로 전화하세요.</p>`},
+owner(){return `${backbar('사장님 모드 · 혼술바 A')}<h2>우리 가게 창불 켜기</h2><p class="sub">지금 분위기를 눌러 주세요. 손님 화면에 바로 보여요.</p>
+<div class="big">${['한산','적당','북적'].map(l=>`<button class="${S.owner==l?'on':''}" style="background:${LV[l]}" data-own="${l}" aria-pressed="${S.owner==l}">${l}</button>`).join('')}</div>
+<p>남은 자리 <button class="chip" data-seat="-1" aria-label="한 석 줄이기">−</button> <b>${S.seats}석</b> <button class="chip" data-seat="1" aria-label="한 석 늘리기">+</button></p>
+<div class="ask"><input id="onews" placeholder="오늘 소식 (예: 21시 막걸리 시음)" aria-label="오늘 소식" value="${esc(S.ownerNews)}"></div><button class="btn" style="margin-top:12px;width:100%" data-publish>알리기</button>`}
 };
 const TABS=[['home','오늘 밤'],['map','지도'],['story','스토리'],['mate','메이트'],['gwan','나의 괸당']];
-function go(t){S.tab=t;draw()}
-function open_(id){S.pick=id;S.tab='detail';draw()}
-function p_ci(){const p=P.find(x=>x.id==S.pick);p.ci++;draw()}
-function draw(){const st=S.step<3;
+const ROOT={detail:null,safe:null,owner:'gwan'};
+function go(t){if(['detail','safe','owner'].includes(t)){if(!['detail','safe','owner'].includes(S.tab))S.from=S.tab}S.tab=t;draw(true)}
+function reply(q){S.chat.push(['u',q]);let a,id;
+if(/조용|한산/.test(q)){const p=P.filter(p=>p.quiet&&p.k=='bar').sort((a,b)=>a.r==S.region?-1:1)[0];a=`${p.r}에서는 ${p.n}가 지금 ${p.lv}해요. 바 자리 위주라 혼자 앉기 편해요.`;id=p.id}
+else if(/파티|게하/.test(q)){const p=P.find(p=>p.party&&p.r==S.region)||P.find(p=>p.party);a=`${p.n}: ${p.news}. 지금 ${p.lv}이에요.`;id=p.id}
+else if(/막차|버스|귀가|택시/.test(q))a='오늘 숙소 방향 막차는 23:40이에요(예시). 늦어지면 안전 귀가 화면에서 택시를 부르고 친구에게 귀가를 공유할 수 있어요.';
+else if(/비|날씨|바람/.test(q))a='비가 오면 실내 바 자리가 있는 곳 위주로 바꿔 드릴게요. 지금은 혼술바 A와 혼술바 G가 실내 자리가 넉넉해요.';
+else a='그건 아직 잘 몰라요. 가게에 직접 물어보면 가장 정확해요.';
+S.chat.push(['m',a,id]);draw();const m=$('main');m.scrollTop=m.scrollHeight}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.step!==undefined){S.step=+d.step;if(S.step==3)S.tab='home';save();draw(true)}
+else if(d.region){S.region=d.region;S.step=2;save();draw(true)}
+else if(d.taste){S.taste=S.taste.includes(d.taste)?S.taste.filter(x=>x!=d.taste):[...S.taste,d.taste];draw()}
+else if(d.regionH){S.region=d.regionH;S.alt=0;save();draw();toast(`숙소 지역을 ${d.regionH}(으)로 바꿨어요`)}
+else if(d.open){S.pick=d.open;go('detail')}
+else if(d.tab)go(d.tab);
+else if(d.back!==undefined)go(S.tab=='owner'?'gwan':S.from);
+else if(d.alt!==undefined){S.alt++;draw();toast('다른 코스를 골라 봤어요')}
+else if(d.f){S.f=d.f;draw()}
+else if(d.list){S.list=d.list=='1';draw()}
+else if(d.pick){S.pick=d.pick;draw()}
+else if(d.sf){S.sf=d.sf;draw()}
+else if(d.q)reply(d.q);
+else if(d.ci!==undefined){const p=find(S.pick);ask(`${p.n}에 체크인할까요?`,'이름은 보이지 않고, 인원과 성비 집계에만 쓰여요.',()=>{p.ci++;S.checked.push(p.id);save();draw();toast('체크인했어요. 나갈 때 안전 귀가에서 귀가 공유를 켜 둘 수 있어요')},'체크인')}
+else if(d.gwan!==undefined){const id=S.pick,had=S.gwan.includes(id);S.gwan=had?S.gwan.filter(x=>x!=id):[...S.gwan,id];save();draw();toast(had?'괸당에서 뺐어요':'괸당에 담았어요. 새 소식이 오면 알려 드릴게요')}
+else if(d.ext)toast(`${d.ext} 화면으로 이어져요 (시안에서는 이동하지 않아요)`);
+else if(d.share!==undefined)ask('귀가 공유를 켤까요?','지금 위치를 친구 1명에게 숙소 도착까지 보내요.',()=>{S.share=true;save();draw();toast('귀가 공유를 켰어요. 숙소에 도착하면 꺼져요')},'보내기');
+else if(d.shareOff!==undefined){S.share=false;save();draw();toast('귀가 공유를 껐어요')}
+else if(d.report!==undefined)ask('불편한 일을 알릴까요?','가게와 제주 도파민 운영팀에 익명으로 전해져요. 위급하면 112에 먼저 전화하세요.',()=>toast('알려 주셔서 고마워요. 운영팀이 확인할게요'),'알리기');
+else if(d.own){S.owner=d.own;draw()}
+else if(d.seat){S.ownerNews=$('onews').value;S.seats=Math.max(0,S.seats+ +d.seat);draw()}
+else if(d.publish!==undefined){const a=find('a'),n=$('onews').value.trim();a.lv=S.owner;a.seat=S.seats;if(n)a.news=n;const t=new Date();a.t=`${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;S.ownerNews='';toast(`알렸어요. ${a.t} 기준으로 손님에게 "${a.lv}" 상태로 보여요`);draw()}
+else if(d.reset!==undefined)ask('처음 설정을 다시 할까요?','숙소 지역과 취향을 다시 골라요. 괸당은 그대로 남아요.',()=>{S.step=1;save();draw(true)},'다시 하기');
+});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(v)reply(v)});
+$('fab').onclick=()=>go('safe');
+function draw(focus){const st=S.step<3||S.step==9;
 $('main').innerHTML=st?V.start():V[S.tab]();
-$('tabs').style.display=st?'none':'';$('fab').style.display=st||S.tab=='safe'||S.tab=='owner'?'none':'';
-$('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${k==S.tab?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
-$('main').scrollTop=0}
+$('tabs').style.display=st?'none':'';$('fab').style.display=st||['safe','owner','mate'].includes(S.tab)?'none':'';
+const cur=S.tab=='detail'||S.tab=='safe'?S.from:S.tab=='owner'?'gwan':S.tab;
+$('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${k==cur?'on':''}" data-tab="${k}" ${k==cur?'aria-current="page"':''}>${t}</button>`).join('');
+if(focus){$('main').scrollTop=0;const h=$('main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus()}}}
 draw();
+}
 </script>
 </body>
 </html>
