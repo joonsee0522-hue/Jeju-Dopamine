@@ -89,6 +89,8 @@ dd{margin:0}
 .pform label{display:block;font-size:13px;color:var(--soft);margin-top:10px}.pform input,.pform select{display:block;width:100%;margin-top:4px;min-height:48px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink);font:inherit;font-size:16px}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.pform .two{margin-top:12px}
 .cafe-it{display:block;text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line)}.cafe-it span{display:block}
+.stay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.stay a{text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pin.real{background:#fff;outline:3px solid var(--or);outline-offset:-1px}
 .igwrap{margin:10px 0}.igf{width:100%;height:520px;border:0;border-radius:16px;background:#fff;display:block}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.links a{text-decoration:none;display:flex;align-items:center;justify-content:center}
 .empty{background:var(--bg2);border-radius:16px;padding:18px;text-align:center;margin-top:10px}
@@ -166,14 +168,31 @@ const P=[
 const L=[
 {id:'sosu',real:1,n:'소수의견',k:'bar',r:'신제주',ig:'sosu.jeju',nv:'https://naver.me/5Ne8vQc9',q:'소수의견 제주혼술바 본관',tag:'혼술바 · 180석',hour:'매일 20:00 ~ 06:00 · 연중무휴',pts:['시간마다 자리가 섞이는 혼술바','혼자 와도, 친구·연인과 와도 되는 180석'],intro:'"전국 최초 혼술바"를 내건 제주 혼술바예요. 시간마다 자리를 섞어 혼자 온 손님끼리 자연스럽게 어울려요.'},
 {id:'jajak',real:1,n:'자작',k:'bar',r:'신제주 · 제원',ig:'jeju_jajac',nv:'https://m.place.naver.com/restaurant/1156255123/home',q:'제주 자작 본점 혼술바',tag:'혼술바 · 본점',hour:'매일 19:30 ~ 06:00 · 연중무휴',pts:['만석이면 1시간마다 전체 자리 섞기, 100% 워크인','웨이팅 때 도보 3분 2·3호점에서 대기'],intro:'제원 쪽에 있는 자작 본점이에요. 예약 없이 바로 들어가는 워크인 방식이고, 지점이 여러 곳 있어요.'},
-{id:'sagyo',real:1,n:'사교장',k:'gh',r:'제주',ig:'sakyojang',nv:'https://m.place.naver.com/accommodation/1110832370/home',q:'제주사교장 게스트하우스',tag:'파티 게스트하우스',hour:'1부 파티 20:00 ~ 23:00 (인스타 소개 기준)',pts:['파티만 참여해도 돼요 (전화 예약)','1부 소셜 레크리에이션 파티'],ratio:'사장님이 인스타에 밝힌 성비: 남 2 : 여 1 유지',intro:'"여럿이 어울려 친해지는 공간"을 내건 제주 파티 게스트하우스예요. 묵지 않고 파티만 참여할 수도 있어요.'}];
+{id:'sagyo',real:1,n:'사교장',k:'gh',r:'제주',ig:'sakyojang',nv:'https://m.place.naver.com/accommodation/1110832370/home',q:'제주사교장 게스트하우스',tag:'파티 게스트하우스',hour:'1부 파티 20:00 ~ 23:00 (인스타 소개 기준)',pts:['파티만 참여해도 돼요 (전화 예약)','1부 소셜 레크리에이션 파티'],ratio:'사장님이 인스타에 밝힌 성비: 남 2 : 여 1 유지',intro:'"여럿이 어울려 친해지는 공간"을 내건 제주 파티 게스트하우스예요. 묵지 않고 파티만 참여할 수도 있어요.'},
+{id:'jayu',real:1,n:'자유의지',k:'bar',r:'구제주 · 중앙로',q:'제주 자유의지 혼술바',tag:'예약제 혼술바',hour:'확인 중 · 예약 사이트에는 2부제 운영으로 나와요',pts:['예약제로 운영한다고 알려져 있어요','지점이 여러 곳이라 연결할 때 지점을 확인해요'],intro:'제주시 중앙로 쪽에 있는 예약제 혼술바로 알려져 있어요. 인스타 계정을 확인하면 최근 게시물과 스토리 버튼이 생겨요.'},
+{id:'kkeul',real:1,n:'끌림',k:'gh',r:'제주 · 위치 확인 중',q:'제주 끌림 게스트하우스',tag:'정보 확인 중',hour:'확인 중',pts:['인스타 계정과 파티 일정 확인 중'],intro:'제주 게스트하우스 끌림이에요. 이름이 비슷한 숙소가 여러 곳 있어, 인스타 계정을 확인한 뒤 정보를 채워요.'},
+{id:'modu',real:1,n:'모두의제주',k:'gh',r:'제주 · 위치 확인 중',q:'모두의제주 게스트하우스',tag:'정보 확인 중',hour:'확인 중',pts:['인스타 계정과 파티 일정 확인 중'],intro:'제주 게스트하우스 모두의제주예요. 인스타 계정을 확인하면 최근 게시물과 스토리 버튼이 생겨요.'},
+{id:'aewol',real:1,n:'애월',k:'gh',r:'제주시 서쪽 · 애월',q:'애월 게스트하우스 파티',tag:'애월 게스트하우스 · 이름 확인 중',hour:'확인 중',pts:['정확한 가게 이름과 인스타 계정 확인 중'],intro:'애월에 있는 게스트하우스 자리예요. 정확한 가게 이름을 확인하면 정보를 채워요.'}];
+/* 지도 핀 위치(rr=지역, x·y=그림 위 좌표). 위치를 모르는 곳은 핀 없이 목록에만 나온다. */
+Object.assign(L[0],{rr:'신제주',x:112,y:150,area:'제주 연동'});Object.assign(L[1],{rr:'신제주',x:140,y:106,area:'제주 연동 제원'});Object.assign(L[2],{rr:null,party:1});
+Object.assign(L[3],{rr:'구제주',x:245,y:165,area:'제주 중앙로'});Object.assign(L[4],{rr:null});Object.assign(L[5],{rr:null});Object.assign(L[6],{rr:'제주시 서쪽',x:40,y:178,area:'제주 애월'});
 const LIVE={updated:null,checked:null,ok:false,v:{}};
 const lv=id=>LIVE.v[id]||{};
 const on=p=>p.real&&lv(p.id).connected;
-const igh=p=>lv(p.id).instagram||p.ig;
-const igURL=p=>`https://www.instagram.com/${encodeURIComponent(igh(p))}/`;
+const igh=p=>lv(p.id).instagram||p.ig||null;
+const AREA={'제주시 동쪽':'제주 함덕','제주시 서쪽':'제주 애월','신제주':'제주 연동','구제주':'제주 중앙로','서귀포시':'서귀포 시내'};
+const rk=p=>p.real?p.rr:p.r;
+const ar=p=>p.area||AREA[rk(p)]||'제주시';
+const nmap=q=>`https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+const second=p=>[...L,...P].filter(x=>x.k=='bar'&&x.id!=p.id&&rk(x)&&rk(x)==rk(p)).slice(0,3);
+const after=p=>{const s=second(p);return `<div class="sec"><h3>2차 · 오늘 잘 곳</h3><span class="sub">${esc(ar(p))} 근처</span></div>
+<p class="sub">2차 갈 곳</p>${s.length?s.map(item).join(''):`<p style="margin:6px 0">이 근처엔 아직 등록된 혼술바가 없어요. <button class="chip" data-tab="map">지도에서 보기</button></p>`}
+<p class="sub" style="margin-top:12px">가까운 숙소 찾기</p><div class="stay">${['호텔','모텔','게스트하우스'].map(t=>`<a class="btn s" href="${nmap(ar(p)+' '+t)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
+<p class="sub" style="margin-top:6px">네이버 지도에서 ${esc(ar(p))} 근처 숙소를 보여 줘요. 빈방과 가격은 예약 앱에서 확인해요. 늦게 끝나면 숙소까지 안전 귀가를 켜 두세요.</p>`};
+const igURL=p=>igh(p)?`https://www.instagram.com/${encodeURIComponent(igh(p))}/`:`https://search.naver.com/search.naver?query=${encodeURIComponent(p.q+' 인스타그램')}`;
 const stURL=p=>`https://www.instagram.com/stories/${encodeURIComponent(igh(p))}/`;
 const nvURL=p=>lv(p.id).naver||p.nv||`https://map.naver.com/p/search/${encodeURIComponent(p.q)}`;
+const ga=s=>{const c=s.charCodeAt(s.length-1)-44032;return s+(c>=0&&c<11172&&c%28?"이":"가")};
 const eun=s=>{const c=s.charCodeAt(s.length-1)-44032;return s+(c>=0&&c<11172&&c%28?"은":"는")};
 const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 async function pull(){try{const r=await fetch('data/live.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();LIVE.v=j.venues||{};LIVE.updated=j.updated;LIVE.ok=true}catch(e){LIVE.ok=false}try{const c=await fetch('data/cafe.json?'+Date.now(),{cache:'no-store'});if(c.ok){const j=await c.json();CAFE.items=j.items||[];CAFE.updated=j.updated}}catch(e){}LIVE.checked=new Date();if(['home','story','detail'].includes(S.tab)&&S.step>=3&&S.step!=9&&!document.activeElement.matches('input'))draw()}
@@ -208,7 +227,7 @@ home:SV('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'),map:SV('<path d="M
 const ic=p=>`<span class="ic" style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}" aria-hidden="true">${I[p.k]}</span>`;
 const HERO=`<svg viewBox="0 0 390 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="lp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs><rect width="390" height="180" fill="#4a2416"/><rect x="40" y="30" width="310" height="60" rx="6" fill="#2a120a"/><g><rect x="56" y="46" width="12" height="36" rx="3" fill="#FF9FBD"/><rect x="76" y="40" width="12" height="42" rx="3" fill="#FFC04D"/><rect x="96" y="50" width="12" height="32" rx="3" fill="#9FD8C8"/><rect x="282" y="44" width="12" height="38" rx="3" fill="#FF6A13"/><rect x="302" y="50" width="12" height="32" rx="3" fill="#FF9FBD"/><rect x="322" y="40" width="12" height="42" rx="3" fill="#FFC04D"/></g><rect x="160" y="36" width="70" height="48" rx="5" fill="#FFC04D"/><path d="M195 36v48M160 60h70" stroke="#2a120a" stroke-width="4"/><ellipse cx="120" cy="10" rx="90" ry="55" fill="url(#lp)"/><ellipse cx="280" cy="10" rx="90" ry="55" fill="url(#lp)"/><rect y="118" width="390" height="62" fill="#2a120a"/><rect y="112" width="390" height="10" fill="#7a3c22"/><g fill="#1a0b06"><rect x="60" y="134" width="30" height="46" rx="6"/><rect x="150" y="134" width="30" height="46" rx="6"/><rect x="240" y="134" width="30" height="46" rx="6"/><rect x="330" y="134" width="30" height="46" rx="6"/></g></svg>`;
 const item=p=>p.real?ritem(p):`<button class="pl" data-open="${p.id}">${ic(p)}<span><b>${p.n}</b><small>${p.r} · ${p.d}</small><small class="news">${esc(p.news)}</small></span><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span></button>`;
-const rstat=p=>{const v=lv(p.id);return on(p)?(v.news||`스토리 ${v.stories||0}개 · ${v.t||""} 갱신`):`${p.hour} · 인스타 최근 게시물 보기`};
+const rstat=p=>{const v=lv(p.id);return on(p)?(v.news||`스토리 ${v.stories||0}개 · ${v.t||""} 갱신`):igh(p)?`${p.hour} · 인스타 최근 게시물 보기`:'인스타 계정·영업시간 확인 중'};
 const ritem=p=>`<button class="pl" data-open="${p.id}">${ic(p)}<span><b>${p.n}<span class="realtag">실제 가게</span></b><small>${p.r} · ${p.tag}</small><small class="news"><i class="lv-dot ${on(p)?"on":""}"></i>${esc(rstat(p))}</small></span><span class="bd" style="background:${on(p)&&lv(p.id).lv?LV[lv(p.id).lv]:"var(--bg2)"};${on(p)&&lv(p.id).lv?"":"color:var(--soft)"}">${on(p)&&lv(p.id).lv?lv(p.id).lv:"인스타"}</span></button>`;
 const livebar=()=>`<div class="sec"><h3>실시간 연동 가게</h3><span class="sub">${LIVE.checked?hm(LIVE.checked)+" 확인 · 1분마다":"확인 중"}</span></div>`;
 const score=p=>({'적당':3,'한산':1,'북적':2}[p.lv])+(S.taste.includes('조용한 바 자리')&&p.quiet?3:0)+(S.taste.includes('게하 파티')&&p.party?3:0)+(S.taste.includes('이야기 나누기')&&p.k=='gh'?1:0);
@@ -223,43 +242,45 @@ if(S.step==9)return `<div class="start" style="padding-top:40px"><h2>아쉽지�
 return `<div class="start" style="padding-top:40px">${st[S.step]}</div>`},
 home(){const list=ranked(S.region),c=list[S.alt%Math.max(1,list.length)];
 return `<h1 style="color:var(--or)">제주 도파민</h1><p class="sub">오늘 밤 · 숙소 ${S.region}${S.taste.length?' · '+S.taste.join(', '):''}</p>
-<div class="stories" aria-label="오늘 소식이 있는 가게">${[...L,...P.slice(0,4)].map(p=>`<button class="st" data-open="${p.id}"><div class="ring" style="${p.real&&!on(p)?"background:var(--bg2)":""}"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${I[p.k]}</span></div><span class="nm">${p.n}</span></button>`).join('')}</div>
+<div class="stories" aria-label="오늘 소식이 있는 가게">${[...L.filter(igh),...P.slice(0,4)].map(p=>`<button class="st" data-open="${p.id}"><div class="ring" style="${p.real&&!on(p)?"background:var(--bg2)":""}"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${I[p.k]}</span></div><span class="nm">${p.n}</span></button>`).join('')}</div>
 <div class="row">${R.map(r=>`<button class="chip ${r==S.region?'on':''}" data-region-h="${r}">${r}</button>`).join('')}</div>
-${c?`<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! ${c.lv=='북적'?'지금 조금 북적이지만':'지금 '+c.lv+'한'} ${c.n}부터 가 볼까요? 21시 이후엔 버스가 줄어서 돌아오는 택시도 알려 드릴게요.</p><div class="course"><div><b>20:00</b>고기국수 저녁</div><div><b>21:00</b>${c.n}</div><div><b>23:30</b>택시 귀가</div></div><div class="acts2"><button data-open="${c.id}">이 코스로 갈래요</button><button data-alt>다른 코스 보여 줘</button></div></div>`:''}
+${c?`<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! ${c.lv=='북적'?'지금 조금 북적이지만':'지금 '+c.lv+'한'} ${c.n}부터 가 볼까요? 2차 갈 곳과 근처 숙소까지 이어서 알려 드릴게요.</p><div class="course"><div><b>21:00</b>${c.n}</div><div><b>23:00</b>2차 · ${second(c)[0]?second(c)[0].n:'근처 혼술바'}</div><div><b>01:00</b>${ar(c)} 숙소</div></div><div class="acts2"><button data-open="${c.id}">이 코스로 갈래요</button><button data-alt>다른 코스 보여 줘</button></div></div>`:''}
 <button class="card partycta" data-sv="party"><b>오늘 밤 같이 갈 사람 찾기</b><span class="sub">게하 파티 · 2차 혼술 · 택시 동행 모집 글 ${posts().length}개</span></button>
-${livebar()}${L.map(item).join("")}
+${livebar()}${L.filter(igh).map(item).join("")}<button class="chip" style="margin-top:8px" data-allreal>실제 가게 ${L.length}곳 모두 지도 목록에서 보기 ›</button>
 <div class="sec"><h3>지금 분위기 좋은 곳</h3><span class="sub">예시 가게</span></div>
 ${list.length?list.map(item).join(''):`<div class="empty"><p>이 지역엔 아직 불 켜진 곳이 없어요.</p><button class="btn s" data-tab="map">다른 지역 지도로 보기</button></div>`}<p class="note">"실제 가게" 표시가 없는 가게 이름과 숫자는 예시입니다.</p>`},
-map(){const ok=p=>S.f=='전체'||(S.f=='혼술바'&&p.k=='bar')||(S.f=='게스트하우스'&&p.k=='gh')||(S.f=='파티 있음'&&p.party);const list=P.filter(ok);
+map(){const ok=p=>S.f=='전체'||(S.f=='혼술바'&&p.k=='bar')||(S.f=='게스트하우스'&&p.k=='gh')||(S.f=='파티 있음'&&p.party);const list=[...L.filter(ok),...P.filter(ok)];
 const pick=S.pick&&ok(find(S.pick))?find(S.pick):null;
 return `<h2>지금 제주의 밤</h2><div class="row">${['전체','혼술바','게스트하우스','파티 있음'].map(t=>`<button class="chip ${t==S.f?'on':''}" data-f="${t}">${t}</button>`).join('')}</div>
 <div class="row" style="margin-top:0"><button class="chip ${S.list?'':'on'}" data-list="0">지도로 보기</button><button class="chip ${S.list?'on':''}" data-list="1">목록으로 보기</button></div>
 ${S.list?(list.length?list.map(item).join(''):'<div class="empty"><p>조건에 맞는 가게가 없어요.</p></div>'):`<div class="map"><svg viewBox="0 0 380 360" aria-hidden="true"><path d="M30 210 C30 140 110 100 200 98 C290 96 360 135 360 190 C360 255 290 300 195 305 C105 310 30 280 30 210Z" fill="#3a4a3a" stroke="#5f7a5f" stroke-width="3"/><ellipse cx="195" cy="200" rx="34" ry="22" fill="#56695a"/></svg>
 <span class="rl" style="left:14px;top:228px">제주시 서쪽</span><span class="rl" style="left:126px;top:156px">신제주</span><span class="rl" style="left:230px;top:98px">구제주</span><span class="rl" style="left:282px;top:156px">제주시 동쪽</span><span class="rl" style="left:160px;top:306px">서귀포시</span>
-${list.map(p=>`<button class="pin" style="left:${p.x}px;top:${p.y}px;background:${LV[p.lv]}" data-pick="${p.id}" aria-label="${p.n}, ${p.lv}">${I[p.k]}</button>`).join('')}</div>
-<div class="legend"><span><i style="background:var(--mi)"></i>한산</span><span><i style="background:var(--ye)"></i>적당</span><span><i style="background:var(--or)"></i>북적</span><span>· 지역 위치만 나타낸 그림</span></div>
+${list.filter(p=>p.x!=null).map(p=>p.real?`<button class="pin real" style="left:${p.x}px;top:${p.y}px" data-pick="${p.id}" aria-label="${p.n}, 실제 가게">${I[p.k]}</button>`:`<button class="pin" style="left:${p.x}px;top:${p.y}px;background:${LV[p.lv]}" data-pick="${p.id}" aria-label="${p.n}, ${p.lv}">${I[p.k]}</button>`).join('')}</div>
+<div class="legend"><span><i style="background:var(--mi)"></i>한산</span><span><i style="background:var(--ye)"></i>적당</span><span><i style="background:var(--or)"></i>북적</span><span><i style="background:#fff;outline:2px solid var(--or)"></i>실제 가게</span><span>· 지역 위치만 나타낸 그림</span></div>
+${L.some(p=>p.x==null&&ok(p))?`<p class="sub" style="margin-top:6px">위치를 확인 중인 실제 가게(${L.filter(p=>p.x==null&&ok(p)).map(p=>p.n).join(', ')})는 목록으로 보기에서 볼 수 있어요.</p>`:''}
 ${pick?item(pick):'<p class="sub" style="margin-top:10px">핀을 누르면 가게가 보여요.</p>'}`}`},
 detail(){if(find(S.pick).real)return V.rdetail();const p=find(S.pick),g=S.gwan.includes(p.id),ci=S.checked.includes(p.id);
 return `${backbar(p.r)}<div class="hero">${HERO}</div><h1>${p.n}</h1><div class="row"><span class="chip">${p.k=='bar'?'혼술바':'게스트하우스'}</span><span class="chip">${p.r}</span><span class="chip">${p.tag}</span></div>
 <div class="now"><p class="sub">지금 분위기 · ${p.t||'21:09'} 사장님이 알려 줬어요 · 체크인 ${p.ci}명</p><p style="margin-top:6px"><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span> <b>${p.seat?'자리 '+p.seat+'석 남았어요':'지금은 자리가 없어요'}</b></p>
 ${p.ci>=5?`<div class="bar"><i style="width:${p.m}%;background:var(--or)"></i><i style="flex:1;background:var(--pk)"></i></div><p class="sub" style="margin-top:4px">성비 · ${Math.abs(p.m-50)<8?'비슷해요':p.m>50?'남성 많아요':'여성 많아요'} (익명 체크인 기준)</p>`:'<p class="sub" style="margin-top:6px">체크인이 5명 미만이라 성비는 보여 주지 않아요.</p>'}</div>
 <dl><div><dt>오늘 소식</dt><dd>${esc(p.news)}</dd></div><div><dt>소개</dt><dd>${p.intro}</dd></div><div><dt>주소</dt><dd>${p.r} (예시 주소)</dd></div><div><dt>연락처</dt><dd>064-000-0000 (예시)</dd></div><div><dt>영업</dt><dd>${p.hour}</dd></div><div><dt>제주 술</dt><dd>${p.sul}</dd></div></dl>
-<div class="acts"><button class="btn ${ci?'s':''}" data-ci ${ci?'disabled':''}>${ci?'체크인했어요':'체크인'}</button><button class="btn" style="background:#03C75A;color:#fff" data-ext="네이버 예약">네이버 예약</button><button class="btn s" data-gwan>${g?'괸당에서 빼기':'괸당에 담기'}</button><button class="btn s" data-ext="길찾기">길찾기</button><button class="btn p" data-tab="safe" style="grid-column:1/-1">안전 귀가</button></div>`},
+<div class="acts"><button class="btn ${ci?'s':''}" data-ci ${ci?'disabled':''}>${ci?'체크인했어요':'체크인'}</button><button class="btn" style="background:#03C75A;color:#fff" data-ext="네이버 예약">네이버 예약</button><button class="btn s" data-gwan>${g?'괸당에서 빼기':'괸당에 담기'}</button><button class="btn s" data-ext="길찾기">길찾기</button><button class="btn p" data-tab="safe" style="grid-column:1/-1">안전 귀가</button></div>${after(p)}`},
 rdetail(){const p=find(S.pick),v=lv(p.id),c=on(p),g=S.gwan.includes(p.id);
-return `${backbar("실제 가게")}<h1 style="margin-top:6px">${p.n}</h1><p class="sub">@${esc(igh(p))}</p><div class="row"><span class="chip">${p.k=="bar"?"혼술바":"게스트하우스"}</span><span class="chip">${esc(v.region||p.r)}</span><span class="chip">${p.tag}</span></div>
-<div class="links" style="margin-top:4px"><a class="btn" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff" href="${stURL(p)}" target="_blank" rel="noopener">오늘 스토리 보기</a><a class="btn s" href="${igURL(p)}" target="_blank" rel="noopener">인스타 프로필</a></div>
+return `${backbar("실제 가게")}<h1 style="margin-top:6px">${p.n}</h1><p class="sub">${igh(p)?'@'+esc(igh(p)):'인스타 계정 확인 중'}</p><div class="row"><span class="chip">${p.k=="bar"?"혼술바":"게스트하우스"}</span><span class="chip">${esc(v.region||p.r)}</span><span class="chip">${p.tag}</span></div>
+${igh(p)?`<div class="links" style="margin-top:4px"><a class="btn" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff" href="${stURL(p)}" target="_blank" rel="noopener">오늘 스토리 보기</a><a class="btn s" href="${igURL(p)}" target="_blank" rel="noopener">인스타 프로필</a></div>
 <p class="sub" style="margin-top:6px">스토리는 인스타그램 앱에서 열려요(로그인 필요).</p>
-<div class="igwrap"><iframe class="igf" src="https://www.instagram.com/${encodeURIComponent(igh(p))}/embed/" title="${p.n} 인스타그램 최근 게시물" loading="lazy"></iframe><p class="sub" style="margin-top:6px">인스타그램이 직접 보여 주는 최근 게시물이에요. 가게가 새로 올리면 여기도 바뀌어요.</p></div>
+<div class="igwrap"><iframe class="igf" src="https://www.instagram.com/${encodeURIComponent(igh(p))}/embed/" title="${p.n} 인스타그램 최근 게시물" loading="lazy"></iframe><p class="sub" style="margin-top:6px">인스타그램이 직접 보여 주는 최근 게시물이에요. 가게가 새로 올리면 여기도 바뀌어요.</p></div>`
+:`<div class="card"><p><b>인스타 계정을 확인하는 중이에요</b></p><p class="sub" style="margin-top:4px">계정 주소가 확인되면 최근 게시물 사진과 "오늘 스토리 보기" 버튼이 여기 생겨요.</p><a class="btn s" style="margin-top:8px;text-decoration:none;display:flex;align-items:center;justify-content:center" href="${igURL(p)}" target="_blank" rel="noopener">인스타 계정 검색해 보기</a></div>`}
 <div class="now"><p class="sub"><i class="lv-dot ${c?"on":""}"></i>${c?`실시간 연동 중 · ${esc(v.t||"")} 갱신`:"분위기·남은 자리 · 사장님 연결 전"}</p>
 ${c?`<p style="margin-top:6px">${v.lv?`<span class="bd" style="background:${LV[v.lv]}">${v.lv}</span> `:""}<b>${v.seat==null?"남은 자리 정보 없음":v.seat?"자리 "+v.seat+"석 남았어요":"지금은 자리가 없어요"}</b></p><p class="sub" style="margin-top:6px">오늘 스토리 ${v.stories||0}개${v.news?" · "+esc(v.news):""}</p>${(v.checkins||0)>=5&&v.ratio?`<p class="sub" style="margin-top:4px">성비 · ${esc(v.ratio)} (익명 체크인 ${v.checkins}명 기준)</p>`:`<p class="sub" style="margin-top:4px">체크인이 5명 미만이라 성비는 보여 주지 않아요.</p>`}`
 :`<p class="sub" style="margin-top:4px">지금 분위기(한산·적당·북적)와 남은 자리는 사장님이 제주 도파민에 연결하면 1분마다 떠요. 그 전에는 숫자를 지어내지 않아요.</p>${p.ratio?`<p style="margin-top:6px"><b>${esc(p.ratio)}</b></p>`:""}`}</div>
 <dl><div><dt>소개</dt><dd>${p.intro}</dd></div><div><dt>특징</dt><dd>${p.pts.map(esc).join("<br>")}</dd></div><div><dt>영업</dt><dd>${esc(p.hour)}</dd></div><div><dt>위치</dt><dd>${esc(v.address||p.r)} · 정확한 주소는 네이버 지도에서</dd></div><div><dt>연락처</dt><dd>${esc(v.phone||"네이버 지도에서 확인")}</dd></div></dl>
 <div class="links"><a class="btn" style="background:#03C75A;color:#fff;grid-column:1/-1" href="${nvURL(p)}" target="_blank" rel="noopener">네이버 지도·주소·전화</a></div>
-<div class="acts"><button class="btn s" data-gwan>${g?"괸당에서 빼기":"괸당에 담기"}</button><button class="btn s" data-tab="owner">사장님이세요?</button><button class="btn p" data-tab="safe" style="grid-column:1/-1">안전 귀가</button></div>
-<p class="note">소개·영업시간은 가게 인스타 소개글(2026-12-17 확인) 기준이에요. 방문 전 가게에 한 번 더 확인해 주세요.</p>`},
+<div class="acts"><button class="btn s" data-gwan>${g?"괸당에서 빼기":"괸당에 담기"}</button><button class="btn s" data-tab="owner">사장님이세요?</button><button class="btn p" data-tab="safe" style="grid-column:1/-1">안전 귀가</button></div>${after(p)}
+<p class="note">${igh(p)?'소개·영업시간은 가게 인스타 소개글(2026-12-17 확인) 기준이에요.':'이 가게 정보는 공개 검색 결과 기준이라 아직 확인 중이에요.'} 방문 전 가게에 한 번 더 확인해 주세요.</p>`},
 story(){const list=P.filter(p=>S.sf=='전체'||p.r==S.sf);
 return `<h2>오늘 올라온 소식</h2><p class="sub">제휴 가게가 직접 연결한 계정의 스토리만 모아요.</p><div class="row">${['전체',...R].map(r=>`<button class="chip ${r==S.sf?'on':''}" data-sf="${r}">${r}</button>`).join('')}</div>
-${S.sf=="전체"?L.map(p=>`<div class="card"><p class="sub"><i class="lv-dot ${on(p)?"on":""}"></i>${p.n}<span class="realtag">실제 가게</span></p><p style="margin:4px 0 8px">${esc(on(p)?(lv(p.id).news||`오늘 스토리 ${lv(p.id).stories||0}개`):`@${igh(p)} · 오늘 스토리는 인스타에서 바로 볼 수 있어요`)}</p><div class="two"><button class="btn s" data-open="${p.id}">가게 보기</button><a class="btn s" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="${stURL(p)}" target="_blank" rel="noopener">스토리 보기</a></div></div>`).join(""):""}
+${S.sf=="전체"?L.filter(igh).map(p=>`<div class="card"><p class="sub"><i class="lv-dot ${on(p)?"on":""}"></i>${p.n}<span class="realtag">실제 가게</span></p><p style="margin:4px 0 8px">${esc(on(p)?(lv(p.id).news||`오늘 스토리 ${lv(p.id).stories||0}개`):`@${igh(p)} · 오늘 스토리는 인스타에서 바로 볼 수 있어요`)}</p><div class="two"><button class="btn s" data-open="${p.id}">가게 보기</button><a class="btn s" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="${stURL(p)}" target="_blank" rel="noopener">스토리 보기</a></div></div>`).join(""):""}
 ${list.map((p,i)=>`<div class="card"><p class="sub">${p.n} · ${p.r} · ${(i+1)*7}분 전 · 예시</p><p style="margin:4px 0 8px">${esc(p.news)}</p><button class="btn s" data-open="${p.id}">가게 보기</button></div>`).join('')}`},
 party(){const list=posts().filter(p=>S.pd=='전체'||p.day==S.pd);
 return `<h2>파티원 구해요</h2><p class="sub">게하 파티, 2차 혼술, 택시 동행을 같이 갈 사람을 찾아요. 연락처는 적지 않고 앱 안에서 신청해요.</p>
@@ -282,8 +303,8 @@ ${list.length?list.map(pcard).join(''):'<div class="empty"><p>아직 이 날 모
 <p class="note">"예시" 글은 화면 설명용이에요. 시안에서는 내가 쓴 글이 이 휴대폰에만 저장돼요.</p>`},
 mate(){const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${S.sv!="party"}" class="${S.sv!="party"?"on":""}" data-sv="chat">메이트와 대화</button><button role="tab" aria-selected="${S.sv=="party"}" class="${S.sv=="party"?"on":""}" data-sv="party">파티원 구해요</button></div>`;
 if(S.sv=="party")return seg+V.party();
-return `${seg}<h2>도파민 메이트</h2><div class="chat" aria-live="polite">${S.chat.map(([w,t,id])=>`<div class="msg ${w}">${esc(t)}${id?`<br><button class="btn s" data-open="${id}">가게 보기</button>`:''}</div>`).join('')}</div>
-<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','막차 언제야?','비 오면 어디 가?'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
+return `${seg}<h2>도파민 메이트</h2><div class="chat" aria-live="polite">${S.chat.map(([w,t,id,ln])=>`<div class="msg ${w}">${esc(t)}${id?`<br><button class="btn s" data-open="${id}">가게 보기</button>`:''}${ln?`<br><a class="btn s" style="text-decoration:none;display:inline-flex;align-items:center;margin-top:6px" href="${ln[1]}" target="_blank" rel="noopener">${esc(ln[0])}</a>`:''}</div>`).join('')}</div>
+<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','2차 어디 가?','근처 숙소 알려 줘','막차 언제야?'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
 <form class="ask" id="askf"><input id="q" placeholder="메이트에게 물어보기" aria-label="메이트에게 물어보기" autocomplete="off"><button class="btn">보내기</button></form>`},
 gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>
 ${S.gwan.length?S.gwan.map(id=>item(find(id))).join(''):'<div class="empty"><p>아직 괸당이 없어요. 마음에 드는 가게에서 "괸당에 담기"를 눌러 보세요.</p></div>'}
@@ -300,14 +321,17 @@ owner(){return `${backbar('사장님 모드 · 혼술바 A')}<h2>우리 가게 �
 const TABS=[['home','오늘 밤'],['map','지도'],['story','스토리'],['mate','메이트'],['gwan','나의 괸당']];
 const ROOT={detail:null,safe:null,owner:'gwan'};
 function go(t){if(['detail','safe','owner'].includes(t)){if(!['detail','safe','owner'].includes(S.tab))S.from=S.tab}S.tab=t;draw(true)}
-function reply(q){S.chat.push(['u',q]);let a,id;
-if(/조용|한산/.test(q)){const p=P.filter(p=>p.quiet&&p.k=='bar').sort((a,b)=>a.r==S.region?-1:1)[0];a=`${p.r}에서는 ${p.n}가 지금 ${p.lv}해요. 바 자리 위주라 혼자 앉기 편해요.`;id=p.id}
+function reply(q){S.chat.push(['u',q]);let a,id,ln;
+const base=(S.pick&&find(S.pick))||ranked(S.region)[0]||P[0];
+if(/숙소|모텔|호텔|잘 곳|잘곳|자고|묵을/.test(q)){const t=/모텔/.test(q)?'모텔':/호텔/.test(q)?'호텔':'숙소';a=`${base.n} 근처(${ar(base)})에서 오늘 묵을 곳(${t})을 찾아 드릴게요. 빈방과 가격은 예약 앱에서 확인하고, 늦게 끝나면 숙소까지 안전 귀가를 켜 두세요.`;ln=[`${ar(base)} ${t} 지도로 보기`,nmap(ar(base)+' '+t)]}
+else if(/2차|이차|한잔 더|다음 가게/.test(q)){const s=second(base)[0];if(s){a=`${base.n} 다음 2차로는 ${ga(s.n)} 가까워요(${rk(s)}). ${s.real?(s.hour||''):s.news}`;id=s.id}else a=`${base.n} 근처엔 아직 등록된 혼술바가 없어요. 지도에서 가까운 곳을 찾아볼게요.`}
+else if(/조용|한산/.test(q)){const p=P.filter(p=>p.quiet&&p.k=='bar').sort((a,b)=>a.r==S.region?-1:1)[0];a=`${p.r}에서는 ${p.n}가 지금 ${p.lv}해요. 바 자리 위주라 혼자 앉기 편해요.`;id=p.id}
 else if(/파티|게하/.test(q)){const p=P.find(p=>p.party&&p.r==S.region)||P.find(p=>p.party);a=`${p.n}: ${p.news}. 지금 ${p.lv}이에요.`;id=p.id}
 else if(/막차|버스|귀가|택시/.test(q))a='오늘 숙소 방향 막차는 23:40이에요(예시). 늦어지면 안전 귀가 화면에서 택시를 부르고 친구에게 귀가를 공유할 수 있어요.';
 else if(/비|날씨|바람/.test(q))a='비가 오면 실내 바 자리가 있는 곳 위주로 바꿔 드릴게요. 지금은 혼술바 A와 혼술바 G가 실내 자리가 넉넉해요.';
-else if(/소수의견|자작|사교장|실제|연동/.test(q)){const p=L.find(p=>q.includes(p.n))||L[0];a=on(p)?`${eun(p.n)} 지금 실시간 연동 중이에요. ${rstat(p)}.`:`${eun(p.n)} ${p.r}에 있고, 영업은 ${p.hour}예요. ${p.pts[0]}. 지금 분위기는 사장님 연결 전이라 몰라요. 가게 화면에서 오늘 스토리와 최근 게시물을 바로 볼 수 있어요.`;id=p.id}
+else if(/소수의견|자작|사교장|자유의지|끌림|모두의제주|애월|실제|연동/.test(q)){const p=L.find(p=>q.includes(p.n))||L[0];a=on(p)?`${eun(p.n)} 지금 실시간 연동 중이에요. ${rstat(p)}.`:igh(p)?`${eun(p.n)} ${p.r}에 있어요. 영업시간은 ${p.hour}. ${p.pts[0]}. 지금 분위기는 사장님 연결 전이라 몰라요. 가게 화면에서 오늘 스토리와 최근 게시물을 바로 볼 수 있어요.`:`${eun(p.n)} ${p.r}에 있는 실제 가게예요. ${p.pts[0]}. 인스타 계정과 영업시간은 아직 확인 중이라, 가게 화면에서 네이버 지도로 먼저 확인해 보세요.`;id=p.id}
 else a='그건 아직 잘 몰라요. 가게에 직접 물어보면 가장 정확해요.';
-S.chat.push(['m',a,id]);draw();const m=$('main');m.scrollTop=m.scrollHeight}
+S.chat.push(['m',a,id,ln]);draw();const m=$('main');m.scrollTop=m.scrollHeight}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.step!==undefined){S.step=+d.step;if(S.step==3)S.tab='home';save();draw(true)}
 else if(d.region){S.region=d.region;S.step=2;save();draw(true)}
@@ -321,6 +345,7 @@ else if(d.f){S.f=d.f;draw()}
 else if(d.list){S.list=d.list=='1';draw()}
 else if(d.pick){S.pick=d.pick;draw()}
 else if(d.sf){S.sf=d.sf;draw()}
+else if(d.allreal!==undefined){S.f='전체';S.list=true;go('map')}
 else if(d.sv){S.sv=d.sv;if(S.tab!="mate")go("mate");else draw()}
 else if(d.pd){S.pd=d.pd;draw()}
 else if(d.write){S.write=d.write=='1';draw();if(S.write){const i=document.querySelector('#pf input');if(i)i.focus()}}
