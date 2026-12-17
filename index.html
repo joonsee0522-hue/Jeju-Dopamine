@@ -34,6 +34,15 @@ nav.tabs button.on{color:var(--or);font-weight:800}
 .mate{background:linear-gradient(135deg,#FF6A13,#FF8A3D);color:var(--dk);border-radius:20px;padding:14px 16px;margin-top:6px}
 .mate p{margin:6px 0 10px;font-size:14px}
 .mate .acts2{display:flex;gap:6px;margin-top:10px}
+.result .rimg{position:relative;margin:-14px -16px 12px;border-radius:20px 20px 0 0;overflow:hidden}.result .rimg img{width:100%;height:170px;object-fit:cover;display:block}.result .rimg span{position:absolute;right:8px;bottom:8px;font-size:11px;background:#1F1916cc;color:#FFE3D1;padding:2px 8px;border-radius:8px}
+.rn{float:right;font-size:12px;opacity:.75}
+.result .go{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:14px;background:var(--dk);color:#FFE3D1;font:inherit;font-weight:800;font-size:16px}
+.acts3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.acts3 button{min-height:44px;border:0;border-radius:12px;background:#2a12061f;color:var(--dk);font:inherit;font-weight:800;font-size:13px;padding:0 4px}
+.loading{text-align:center;min-height:250px}.wins{width:100%;height:auto;margin-bottom:10px;border-radius:12px}.wins .w{fill:#4a2a1a;animation:lit 1.2s ease-in-out infinite alternate}
+@keyframes lit{to{fill:#FFC04D}}
+@media (prefers-reduced-motion:reduce){.wins .w{animation:none;fill:#FFC04D}}
+#mb{white-space:pre-line;user-select:text}
+.empty-r{text-align:center}.empty-r svg{width:150px;margin:4px auto 10px;display:block}.empty-r h3{margin-bottom:4px}
 .mate .acts2 button{border:0;border-radius:12px;padding:8px 12px;font-weight:800;background:var(--dk);color:#FFE3D1}
 .mate .acts2 button+button{background:#2a120622;color:var(--dk)}
 .course{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -230,21 +239,44 @@ const item=p=>p.real?ritem(p):`<button class="pl" data-open="${p.id}">${ic(p)}<s
 const rstat=p=>{const v=lv(p.id);return on(p)?(v.news||`스토리 ${v.stories||0}개 · ${v.t||""} 갱신`):igh(p)?`${p.hour} · 인스타 최근 게시물 보기`:'인스타 계정·영업시간 확인 중'};
 const ritem=p=>`<button class="pl" data-open="${p.id}">${ic(p)}<span><b>${p.n}<span class="realtag">실제 가게</span></b><small>${p.r} · ${p.tag}</small><small class="news"><i class="lv-dot ${on(p)?"on":""}"></i>${esc(rstat(p))}</small></span><span class="bd" style="background:${on(p)&&lv(p.id).lv?LV[lv(p.id).lv]:"var(--bg2)"};${on(p)&&lv(p.id).lv?"":"color:var(--soft)"}">${on(p)&&lv(p.id).lv?lv(p.id).lv:"인스타"}</span></button>`;
 const livebar=()=>`<div class="sec"><h3>실시간 연동 가게</h3><span class="sub">${LIVE.checked?hm(LIVE.checked)+" 확인 · 1분마다":"확인 중"}</span></div>`;
-const score=p=>({'적당':3,'한산':1,'북적':2}[p.lv])+(S.taste.includes('조용한 바 자리')&&p.quiet?3:0)+(S.taste.includes('게하 파티')&&p.party?3:0)+(S.taste.includes('이야기 나누기')&&p.k=='gh'?1:0);
+const score=p=>({'적당':3,'한산':1,'북적':2}[p.lv]||2)+(S.taste.includes('조용한 바 자리')&&p.quiet?3:0)+(S.taste.includes('게하 파티')&&p.party?3:0)+(S.taste.includes('이야기 나누기')&&p.k=='gh'?1:0);
 const ranked=r=>P.filter(p=>p.r==r).sort((a,b)=>score(b)-score(a));
+/* 오늘 밤 코스 결과: 숙소 지역 + 고른 취향에 맞는 곳만 */
+const fit=p=>!S.taste.length||S.taste.some(t=>(t=='조용한 바 자리'&&p.quiet)||(t=='게하 파티'&&p.party)||(t=='이야기 나누기'&&p.k=='gh'));
+const matched=r=>[...L.filter(p=>p.rr==r),...P.filter(p=>p.r==r)].filter(fit).sort((a,b)=>score(b)-score(a));
+const IMG={a:'bar-a',b:'gh-b',c:'bar-c',d:'gh-d',e:'bar-e',f:'gh-f',g:'bar-g',sosu:'real-sosu',jajak:'real-jajak',jayu:'real-jayu',sagyo:'real-sagyo',kkeul:'real-kkeullim',modu:'real-modu',aewol:'real-aewol'};
+let lt;function loadThen(fn){S.loading=true;if(S.tab!='home')S.tab='home';draw();clearTimeout(lt);const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?300:1400;lt=setTimeout(()=>{S.loading=false;if(fn)fn();draw()},ms)}
+const shareText=()=>{const list=matched(S.region),c=list[S.alt%Math.max(1,list.length)];if(!c)return '';const s2=second(c)[0];
+return `[제주 도파민] 오늘 밤 같이 갈래? 🍊
+📍 ${S.region}${S.taste.length?' · '+S.taste.join(', '):''}
+21:00 1차 ${c.n}${c.real?'':' (예시 가게)'}
+23:00 2차 ${s2?s2.n+(s2.real?'':' (예시 가게)'):'근처 혼술바'}
+01:00 ${ar(c)} 근처 숙소
+코스 보기 👉 ${location.origin+location.pathname}`};
+async function copyOut(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 const backbar=t=>`<div class="top"><button class="back" data-back>‹ 뒤로</button><span class="sub">${t}</span></div>`;
 const V={
 start(){const st=[
 `<h1>혼저 옵서,<br>혼술 헙서</h1><p class="sub">혼자 온 제주의 밤, 들어가도 괜찮은 곳을 먼저 보여 드릴게요.</p><p>술이 있는 곳을 안내해서, 만 19세 이상만 쓸 수 있어요.</p><button class="btn" data-step="1">만 19세 이상이에요</button><button class="btn s" data-step="9">아직 아니에요</button>`,
 `<p class="sub">2 / 3</p><h2>오늘 어디서 묵어요?</h2>${R.map(r=>`<button class="btn ${r==S.region?'':'s'}" data-region="${r}">${r}</button>`).join('')}<button class="back" data-step="0">‹ 이전</button>`,
-`<p class="sub">3 / 3</p><h2>오늘 밤은 어떤 분위기가 좋아요?</h2><p class="sub">여러 개 골라도 돼요. 고른 분위기를 먼저 보여 드려요.</p><div class="row">${TASTE.map(t=>`<button class="chip ${S.taste.includes(t)?'on':''}" data-taste="${t}" aria-pressed="${S.taste.includes(t)}">${t}</button>`).join('')}</div><button class="btn" data-step="3">오늘 밤 보러 가기</button><button class="back" data-step="1">‹ 이전</button>`];
+`<p class="sub">3 / 3 · 숙소 ${S.region}</p><h2>오늘 밤은 어떤 분위기가 좋아요?</h2><p class="sub">여러 개 골라도 돼요. 고른 분위기에 맞는 곳만 골라 드리고, 하나도 고르지 않으면 숙소 근처 모든 곳에서 골라요.</p><div class="row">${TASTE.map(t=>`<button class="chip ${S.taste.includes(t)?'on':''}" data-taste="${t}" aria-pressed="${S.taste.includes(t)}">${t}</button>`).join('')}</div><button class="btn" data-step="3">오늘 밤 보러 가기</button><button class="back" data-step="1">‹ 이전</button>`];
 if(S.step==9)return `<div class="start" style="padding-top:40px"><h2>아쉽지만 지금은<br>함께할 수 없어요</h2><p class="sub">제주 도파민은 술이 있는 곳을 안내해서 만 19세 이상만 쓸 수 있어요. 낮의 제주도 멋져요!</p><button class="back" data-step="0">‹ 처음으로</button></div>`;
 return `<div class="start" style="padding-top:40px">${st[S.step]}</div>`},
-home(){const list=ranked(S.region),c=list[S.alt%Math.max(1,list.length)];
+result(){
+if(S.loading)return `<div class="mate loading" role="status" aria-live="polite"><svg class="wins" viewBox="0 0 240 90" aria-hidden="true"><rect width="240" height="90" rx="12" fill="#2a1206"/>${[0,1,2,3,4,5].map(i=>`<rect class="w" style="animation-delay:${i*0.18}s" x="${14+i*37}" y="22" width="27" height="40" rx="4"/>`).join('')}<rect y="72" width="240" height="18" fill="#1a0b06"/></svg><b>${S.region}의 불 켜진 창을 찾는 중…</b><p>${S.taste.length?S.taste.join(' · ')+'에 맞는 곳을 ':''}지금 분위기와 2차, 근처 숙소까지 이어서 고르고 있어요.</p></div>`;
+const list=matched(S.region),c=list[S.alt%Math.max(1,list.length)];
+if(!c){const near=R.filter(r=>r!=S.region&&matched(r).length);return `<div class="card empty-r"><svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" rx="10" fill="#2a2420"/><rect x="40" y="14" width="40" height="34" rx="4" fill="#3F332C"/><path d="M60 14v34M40 31h40" stroke="#1F1916" stroke-width="3"/><rect y="56" width="120" height="14" fill="#1a1512"/></svg>
+<h3>조건에 맞는 곳이 아직 없어요</h3><p class="sub">${S.region}${S.taste.length?' · '+S.taste.join(', '):''}에 맞는 불 켜진 창을 찾지 못했어요. 조건을 조금 넓혀 볼까요?</p>
+<div class="stack">${S.taste.length?'<button class="btn" data-loosen>취향 빼고 다시 찾기</button>':''}${near[0]?`<button class="btn s" data-region-h="${near[0]}">${near[0]}에서 찾기</button>`:''}<button class="btn s" data-redo>입력 바꾸기</button><button class="btn s" data-tab="map">지도에서 직접 보기</button></div></div>`}
+const s2=second(c)[0],img=IMG[c.id];
+return `<div class="mate result">${img?`<div class="rimg"><img src="images/${img}.png" alt="" width="505" height="505"><span>분위기 예시 그림</span></div>`:''}<b>도파민 메이트 · 오늘 밤 코스 ${list.length>1?`<span class="rn">${S.alt%list.length+1} / ${list.length}</span>`:''}</b><p>혼저 옵서! ${c.real?'실제 가게 '+c.n+'('+c.tag+')':(c.lv=='북적'?'지금 조금 북적이지만 ':'지금 '+c.lv+'한 ')+c.n}부터 가 볼까요? 2차 갈 곳과 근처 숙소까지 이어서 알려 드릴게요.</p><div class="course"><div><b>21:00</b>${c.n}</div><div><b>23:00</b>2차 · ${s2?s2.n:'근처 혼술바'}</div><div><b>01:00</b>${ar(c)} 숙소</div></div>
+<button class="go" data-open="${c.id}">이 코스로 갈래요</button>
+<div class="acts3"><button data-alt>다시 받기</button><button data-redo>입력 바꾸기</button><button data-copy>결과 복사하기</button></div></div>`},
+home(){const list=ranked(S.region);
 return `<h1 style="color:var(--or)">제주 도파민</h1><p class="sub">오늘 밤 · 숙소 ${S.region}${S.taste.length?' · '+S.taste.join(', '):''}</p>
 <div class="stories" aria-label="오늘 소식이 있는 가게">${[...L.filter(igh),...P.slice(0,4)].map(p=>`<button class="st" data-open="${p.id}"><div class="ring" style="${p.real&&!on(p)?"background:var(--bg2)":""}"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${I[p.k]}</span></div><span class="nm">${p.n}</span></button>`).join('')}</div>
 <div class="row">${R.map(r=>`<button class="chip ${r==S.region?'on':''}" data-region-h="${r}">${r}</button>`).join('')}</div>
-${c?`<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! ${c.lv=='북적'?'지금 조금 북적이지만':'지금 '+c.lv+'한'} ${c.n}부터 가 볼까요? 2차 갈 곳과 근처 숙소까지 이어서 알려 드릴게요.</p><div class="course"><div><b>21:00</b>${c.n}</div><div><b>23:00</b>2차 · ${second(c)[0]?second(c)[0].n:'근처 혼술바'}</div><div><b>01:00</b>${ar(c)} 숙소</div></div><div class="acts2"><button data-open="${c.id}">이 코스로 갈래요</button><button data-alt>다른 코스 보여 줘</button></div></div>`:''}
+${V.result()}
 <button class="card partycta" data-sv="party"><b>오늘 밤 같이 갈 사람 찾기</b><span class="sub">게하 파티 · 2차 혼술 · 택시 동행 모집 글 ${posts().length}개</span></button>
 ${livebar()}${L.filter(igh).map(item).join("")}<button class="chip" style="margin-top:8px" data-allreal>실제 가게 ${L.length}곳 모두 지도 목록에서 보기 ›</button>
 <div class="sec"><h3>지금 분위기 좋은 곳</h3><span class="sub">예시 가게</span></div>
@@ -329,14 +361,17 @@ else if(/소수의견|자작|사교장|자유의지|끌림|모두의제주|애�
 else a='그건 아직 잘 몰라요. 가게에 직접 물어보면 가장 정확해요.';
 S.chat.push(['m',a,id,ln]);draw();const m=$('main');m.scrollTop=m.scrollHeight}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.step!==undefined){S.step=+d.step;if(S.step==3)S.tab='home';save();draw(true)}
+if(d.step!==undefined){S.step=+d.step;save();if(S.step==3){S.alt=0;loadThen()}else draw(true)}
 else if(d.region){S.region=d.region;S.step=2;save();draw(true)}
 else if(d.taste){S.taste=S.taste.includes(d.taste)?S.taste.filter(x=>x!=d.taste):[...S.taste,d.taste];draw()}
-else if(d.regionH){S.region=d.regionH;S.alt=0;save();draw();toast(`숙소 지역을 ${d.regionH}(으)로 바꿨어요`)}
+else if(d.regionH){S.region=d.regionH;S.alt=0;save();loadThen();toast(`숙소 지역을 ${d.regionH}(으)로 바꿨어요`)}
 else if(d.open){S.pick=d.open;go('detail')}
 else if(d.tab)go(d.tab);
 else if(d.back!==undefined)go(S.tab=='owner'?'gwan':S.from);
-else if(d.alt!==undefined){S.alt++;draw();toast('다른 코스를 골라 봤어요')}
+else if(d.alt!==undefined){const n=matched(S.region).length;loadThen(()=>{S.alt++;toast(n>1?'새 코스를 골랐어요':'이 조건에선 코스가 하나뿐이에요. 입력을 바꿔 보세요')})}
+else if(d.redo!==undefined){S.step=1;save();draw(true)}
+else if(d.loosen!==undefined){S.taste=[];S.alt=0;save();loadThen(()=>toast('취향을 빼고 다시 찾았어요'))}
+else if(d.copy!==undefined){const t=shareText();copyOut(t).then(ok=>ok?toast('친구에게 보낼 글을 복사했어요. 메신저에 붙여 넣어 보내세요'):ask('직접 복사해 주세요','이 기기에서는 자동 복사가 안 돼요. 아래 글을 길게 눌러 복사해 주세요.\n\n'+t,()=>{},'닫기'))}
 else if(d.f){S.f=d.f;draw()}
 else if(d.list){S.list=d.list=='1';draw()}
 else if(d.pick){S.pick=d.pick;draw()}
@@ -374,6 +409,9 @@ $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${k==cur?'on':''}" data-ta
 if(focus){$('main').scrollTop=0;const h=$('main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus()}}}
 const hs=location.hash.slice(1);
 if(hs=='party'){S.sv='party'}
+/* 소개 화면에서 바로 들어오기: #course = 오늘 밤 코스 입력(나이 확인을 안 했으면 나이 확인부터), #result = 지난 입력으로 결과 */
+if(hs=='course'){S.step=(S.step>=1&&S.step!=9)?1:0;S.tab='home'}
+if(hs=='result'){if(S.step>=3&&S.step!=9){S.tab='home';history.replaceState(null,'','#home');S.alt=0;setTimeout(()=>loadThen(),0)}else S.step=(S.step>=1&&S.step!=9)?1:0}
 if(['home','map','story','mate','gwan','detail','safe','owner','party'].includes(hs)||(hs.startsWith('live-')&&find(hs.slice(5)))){if(S.step<3||S.step==9)S.step=3;if(hs=='detail'||hs=='map')S.pick='a';if(hs.startsWith('live-')){S.pick=hs.slice(5);S.tab='detail'}S.tab=hs.startsWith('live-')?'detail':hs=='party'?'mate':hs}
 draw();pull();setInterval(pull,60000);
 }
