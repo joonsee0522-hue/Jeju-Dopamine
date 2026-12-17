@@ -1,0 +1,9 @@
+{
+  "_설명": "실제 가게 실시간 연동 값. 사장님이 계정을 연결하면 서버가 이 파일을 1분마다 새로 씀. 앱은 1분마다 다시 읽음. 연결 전에는 connected=false로 두고 숫자를 넣지 않음.",
+  "updated": null,
+  "venues": {
+    "sosu":  { "connected": false, "instagram": null, "naver": null, "address": null, "phone": null, "region": null, "lv": null, "seat": null, "stories": 0, "news": null, "checkins": 0, "ratio": null, "t": null },
+    "jajak": { "connected": false, "instagram": null, "naver": null, "address": null, "phone": null, "region": null, "lv": null, "seat": null, "stories": 0, "news": null, "checkins": 0, "ratio": null, "t": null },
+    "sagyo": { "connected": false, "instagram": null, "naver": null, "address": null, "phone": null, "region": null, "lv": null, "seat": null, "stories": 0, "news": null, "checkins": 0, "ratio": null, "t": null }
+  }
+}
