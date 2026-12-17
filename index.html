@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 도파민</title>
+<meta name="claude:search" content="제주의 혼술바와 게스트하우스를 지역별로 찾고 지금 분위기를 보는 모바일 앱 '제주 도파민'의 동작하는 화면. 시작, 오늘 밤, 지도, 가게 상세, 스토리, 도파민 메이트 대화, 나의 괸당, 안전 귀가, 사장님 모드 화면을 아래쪽 탭으로 오간다. 어두운 밤 바탕에 감귤색 버튼을 쓴 앱이다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1F1916;--bg2:#2B231F;--bg3:#362C26;--ink:#F6EEE8;--soft:#C9B9AD;--or:#FF6A13;--ye:#FFC04D;--pk:#FF9FBD;--mi:#9FD8C8;--line:#3F332C;--dk:#2A1206}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#100C0A;color:var(--ink);font:15px/1.5 'Noto Sans KR',system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+main{flex:1;overflow-y:auto;padding:16px 18px 90px}
+h1,h2{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;margin:0;line-height:1.15}
+h1{font-size:28px}
+h2{font-size:22px}
+h3{margin:0;font-size:16px}
+p{margin:0}
+.sub{color:var(--soft);font-size:13px}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#1A1513;border-top:1px solid var(--line);padding:8px 4px 14px}
+nav.tabs button{background:none;border:0;font-size:12px;color:#8a7a6e;padding:6px 0}
+nav.tabs button.on{color:var(--or);font-weight:800}
+.row{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.chip{flex:none;background:var(--bg2);border:0;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--soft)}
+.chip.on{background:var(--or);color:var(--dk);font-weight:800}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;background:var(--or);color:var(--dk)}
+.btn.s{background:var(--bg3);color:var(--ink)}
+.btn.p{background:var(--pk);color:var(--dk)}
+.mate{background:linear-gradient(135deg,#FF6A13,#FF8A3D);color:var(--dk);border-radius:20px;padding:14px 16px;margin-top:6px}
+.mate p{margin:6px 0 10px;font-size:14px}
+.course{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.course div{background:#2a120618;border:1px solid #2a120633;border-radius:12px;padding:6px 8px;font-size:12px}
+.course b{display:block}
+.pl{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--dk);font-weight:800}
+.pl small{display:block;color:var(--soft);font-size:12px}
+.pl .news{color:var(--ye)}
+.bd{display:inline-block;font-size:12px;font-weight:800;color:var(--dk);border-radius:8px;padding:2px 8px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
+.stories{display:flex;gap:10px;overflow-x:auto;margin:12px 0 0}
+.st{flex:none;width:60px;text-align:center;font-size:11px;color:var(--soft);background:none;border:0;padding:0}
+.ring{width:60px;height:60px;border-radius:50%;padding:3px;background:conic-gradient(var(--or),var(--pk),var(--or));margin-bottom:3px}
+.ring span{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);display:grid;place-items:center;font-weight:800;color:var(--dk)}
+.fab{position:absolute;right:16px;bottom:82px;border:0;border-radius:99px;padding:10px 16px;background:var(--pk);color:var(--dk);font-weight:800;box-shadow:0 8px 20px -6px #000}
+.map{position:relative;height:360px;border-radius:18px;overflow:hidden;background:#173540;margin-top:10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);width:26px;height:26px;border-radius:50% 50% 50% 0;rotate:-45deg;border:2px solid var(--bg);padding:0}
+.rl{position:absolute;font-size:11px;font-weight:800;color:var(--dk);background:#fbf3ecdd;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.sheet{background:var(--bg2);border-radius:16px;padding:12px 14px;margin-top:10px}
+.hero{height:170px;border-radius:18px;background:linear-gradient(#3b1d14,#5a2a18);margin:-4px 0 14px;position:relative;overflow:hidden}
+.hero i{position:absolute;bottom:0;left:0;right:0;height:50px;background:#2a120a}
+.hero b{position:absolute;left:50%;top:40px;width:70px;height:56px;margin-left:-35px;background:var(--ye);border-radius:6px;box-shadow:0 0 60px 20px #ffc04d55}
+.now{background:var(--bg2);border-radius:16px;padding:12px 14px;margin:12px 0}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:8px}
+dl{margin:0;font-size:13px}
+dl div{display:grid;grid-template-columns:64px 1fr;padding:6px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}
+dd{margin:0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px}
+.msg.m{background:var(--bg2);align-self:flex-start;border-top-left-radius:4px}
+.msg.u{background:var(--or);color:var(--dk);align-self:flex-end;border-top-right-radius:4px}
+.ask{display:flex;gap:6px;margin-top:12px}
+.ask input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit}
+.card{background:var(--bg2);border-radius:16px;padding:12px 14px;margin-top:10px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.big button{border:0;border-radius:14px;padding:18px 0;font-weight:800;color:var(--dk)}
+.stack{display:grid;gap:8px;margin-top:14px}
+.start{display:flex;flex-direction:column;gap:12px}
+.note{color:var(--soft);font-size:12px;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="app">
+<main id="main"></main>
+<button class="fab" id="fab" onclick="go('safe')">안전 귀가</button>
+<nav class="tabs" id="tabs"></nav>
+</div>
+<script>
+const P=[
+{id:'a',n:'혼술바 A',k:'bar',r:'구제주',lv:'적당',ci:12,seat:3,m:48,news:'오늘 21시 제주 막걸리 시음',d:'도보 8분',x:205,y:120,intro:'사장님이 고른 제주 술과 조용한 음악, 바 자리 10석',tag:'혼자 오는 손님 많음',hour:'19:00 ~ 02:00 · 월요일 휴무',sul:'한라산 소주 · 제주 막걸리 · 수제 맥주'},
+{id:'b',n:'게스트하우스 B',k:'gh',r:'제주시 서쪽',lv:'북적',ci:18,seat:2,m:44,news:'오늘 21시 거실 파티 · 신청 14명',d:'버스 20분',x:80,y:190,intro:'바다가 보이는 거실에서 저녁마다 이야기 모임',tag:'파티 있음',hour:'체크인 16:00 · 파티 21:00',sul:'제주 막걸리 · 감귤 맥주'},
+{id:'c',n:'혼술바 C',k:'bar',r:'제주시 서쪽',lv:'한산',ci:3,seat:7,m:0,news:'바 자리 위주, 조용한 음악',d:'택시 12분',x:60,y:220,intro:'창가 바 자리에서 노을 뒤 한잔',tag:'조용한 바 자리',hour:'18:00 ~ 01:00 · 화요일 휴무',sul:'한라산 소주 · 위스키'},
+{id:'d',n:'게스트하우스 D',k:'gh',r:'제주시 동쪽',lv:'적당',ci:9,seat:4,m:55,news:'금요일 바비큐 파티 신청 받아요',d:'택시 35분',x:320,y:150,intro:'함덕 해변 앞 8인실 게스트하우스',tag:'바비큐',hour:'체크인 15:00',sul:'제주 막걸리'},
+{id:'e',n:'혼술바 E',k:'bar',r:'신제주',lv:'북적',ci:21,seat:0,m:52,news:'오늘 만석, 22시 이후 자리 나요',d:'택시 25분',x:150,y:150,intro:'노형동 골목 칵테일 바',tag:'칵테일',hour:'19:00 ~ 03:00',sul:'제주 감귤 칵테일'},
+{id:'f',n:'게스트하우스 F',k:'gh',r:'서귀포시',lv:'한산',ci:2,seat:6,m:0,news:'조용히 쉬기 좋은 날',d:'택시 50분',x:190,y:300,intro:'서귀포 올레 시장 근처 4인실',tag:'조용한 숙소',hour:'체크인 16:00',sul:'-'},
+{id:'g',n:'혼술바 G',k:'bar',r:'서귀포시',lv:'적당',ci:8,seat:4,m:50,news:'오늘 재즈 플레이리스트',d:'택시 55분',x:240,y:290,intro:'서귀포 시내 작은 재즈 바',tag:'재즈',hour:'19:00 ~ 01:00',sul:'한라산 소주 · 수제 맥주'}];
+const LV={'한산':'var(--mi)','적당':'var(--ye)','북적':'var(--or)'};
+const R=['제주시 동쪽','제주시 서쪽','신제주','구제주','서귀포시'];
+let S={step:0,region:'제주시 서쪽',tab:'home',f:'전체',gwan:['c'],pick:null,chat:[['m','혼저 옵서! 오늘 밤 궁금한 걸 물어봐요. 가게 분위기, 코스, 귀가 방법까지 챙겨 드릴게요.']],owner:'적당',seats:3};
+const $=id=>document.getElementById(id);
+const ic=p=>`<span class="ic" style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${p.k=='bar'?'바':'게'}</span>`;
+const item=p=>`<button class="pl" onclick="open_('${p.id}')">${ic(p)}<span><b>${p.n}</b><small>${p.r} · ${p.d}</small><small class="news">${p.news}</small></span><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span></button>`;
+const V={
+start(){const st=[
+`<h1>혼저 옵서,<br>혼술 헙서</h1><p class="sub">혼자 온 제주의 밤, 들어가도 괜찮은 곳을 먼저 보여 드릴게요.</p><p>술이 있는 곳을 안내해서, 만 19세 이상만 쓸 수 있어요.</p><button class="btn" onclick="S.step=1;draw()">만 19세 이상이에요</button><button class="btn s">아직 아니에요</button>`,
+`<h2>오늘 어디서 묵어요?</h2>${R.map(r=>`<button class="btn s" onclick="S.region='${r}';S.step=2;draw()">${r}</button>`).join('')}`,
+`<h2>오늘 밤은 어떤 분위기가 좋아요?</h2><p class="sub">여러 개 골라도 돼요</p><div class="row">${['조용한 바 자리','이야기 나누기','게하 파티'].map(t=>`<button class="chip" onclick="this.classList.toggle('on')">${t}</button>`).join('')}</div><button class="btn" onclick="S.step=3;S.tab='home';draw()">오늘 밤 보러 가기</button>`][S.step];
+return `<div class="start" style="padding-top:40px">${st}</div>`},
+home(){const list=P.filter(p=>p.r==S.region);
+return `<h1 style="color:var(--or)">제주 도파민</h1><p class="sub">오늘 밤 · 숙소 ${S.region}</p>
+<div class="stories">${P.slice(0,6).map(p=>`<button class="st" onclick="open_('${p.id}')"><div class="ring"><span style="background:${p.k=='bar'?'var(--pk)':'var(--ye)'}">${p.n.slice(-1)}</span></div>${p.n}</button>`).join('')}</div>
+<div class="row">${R.map(r=>`<button class="chip ${r==S.region?'on':''}" onclick="S.region='${r}';draw()">${r}</button>`).join('')}</div>
+<div class="mate"><b>도파민 메이트 · 오늘 밤 코스</b><p>혼저 옵서! 지금 딱 적당히 붐비는 곳부터 가 볼까요? 21시 이후엔 버스가 줄어서 돌아오는 택시도 알려 드릴게요.</p><div class="course"><div><b>20:00</b>고기국수 저녁</div><div><b>21:00</b>${(list[0]||P[0]).n}</div><div><b>23:30</b>택시 귀가</div></div></div>
+<div class="sec"><h3>지금 분위기 좋은 곳</h3><span class="sub">3분 전 갱신</span></div>${list.map(item).join('')}<p class="note">가게 이름과 숫자는 예시입니다.</p>`},
+map(){const list=P.filter(p=>S.f=='전체'||(S.f=='혼술바'&&p.k=='bar')||(S.f=='게스트하우스'&&p.k=='gh'));
+return `<h2>지금 제주의 밤</h2><div class="row">${['전체','혼술바','게스트하우스'].map(t=>`<button class="chip ${t==S.f?'on':''}" onclick="S.f='${t}';draw()">${t}</button>`).join('')}</div>
+<div class="map"><svg viewBox="0 0 380 360"><path d="M30 210 C30 140 110 100 200 98 C290 96 360 135 360 190 C360 255 290 300 195 305 C105 310 30 280 30 210Z" fill="#3a4a3a" stroke="#5f7a5f" stroke-width="3"/><ellipse cx="195" cy="200" rx="34" ry="22" fill="#56695a"/></svg>
+<span class="rl" style="left:18px;top:240px">제주시 서쪽</span><span class="rl" style="left:120px;top:162px">신제주</span><span class="rl" style="left:186px;top:76px">구제주</span><span class="rl" style="left:290px;top:168px">제주시 동쪽</span><span class="rl" style="left:178px;top:316px">서귀포시</span>
+${list.map(p=>`<button class="pin" style="left:${p.x}px;top:${p.y}px;background:${LV[p.lv]}" onclick="S.pick='${p.id}';draw()"></button>`).join('')}</div>
+${S.pick?item(P.find(p=>p.id==S.pick)):''}`},
+detail(){const p=P.find(x=>x.id==S.pick);
+return `<div class="hero"><b></b><i></i></div><h1>${p.n}</h1><div class="row"><span class="chip">${p.k=='bar'?'혼술바':'게스트하우스'}</span><span class="chip">${p.r}</span><span class="chip">${p.tag}</span></div>
+<div class="now"><p class="sub">지금 분위기 · 체크인 ${p.ci}명</p><p style="margin-top:6px"><span class="bd" style="background:${LV[p.lv]}">${p.lv}</span> <b>자리 ${p.seat}석 남았어요</b></p>
+${p.ci>=5?`<div class="bar"><i style="width:${p.m}%;background:var(--or)"></i><i style="flex:1;background:var(--pk)"></i></div><p class="sub" style="margin-top:4px">성비 · ${Math.abs(p.m-50)<8?'비슷해요':p.m>50?'남성 많아요':'여성 많아요'}</p>`:''}</div>
+<dl><div><dt>오늘 소식</dt><dd>${p.news}</dd></div><div><dt>소개</dt><dd>${p.intro}</dd></div><div><dt>주소</dt><dd>${p.r} (예시 주소)</dd></div><div><dt>연락처</dt><dd>064-000-0000 (예시)</dd></div><div><dt>영업</dt><dd>${p.hour}</dd></div><div><dt>제주 술</dt><dd>${p.sul}</dd></div></dl>
+<div class="acts"><button class="btn s" onclick="p_ci()">체크인</button><button class="btn" style="background:#03C75A;color:#fff">네이버 예약</button><button class="btn s" onclick="S.gwan.includes('${p.id}')||S.gwan.push('${p.id}')">괸당에 담기</button><button class="btn s">길찾기</button></div>`},
+story(){return `<h2>오늘 올라온 소식</h2><p class="sub">제휴 가게가 직접 연결한 계정의 스토리만 모아요.</p>${P.map(p=>`<div class="card"><p class="sub">${p.n} · ${p.r}</p><p style="margin:4px 0 8px">${p.news}</p><button class="btn s" onclick="open_('${p.id}')">가게 보기</button></div>`).join('')}`},
+mate(){return `<h2>도파민 메이트</h2><div class="chat">${S.chat.map(([w,t])=>`<div class="msg ${w}">${t}</div>`).join('')}</div>
+<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','막차 언제야?','비 오면 어디 가?'].map(q=>`<button class="chip">${q}</button>`).join('')}</div>
+<div class="ask"><input id="q" placeholder="메이트에게 물어보기"><button class="btn">보내기</button></div>`},
+gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>${S.gwan.map(id=>item(P.find(p=>p.id==id))).join('')}<button class="btn s" style="margin-top:20px" onclick="go('owner')">사장님 모드</button>`},
+safe(){return `<h2>안전하게 돌아가요</h2><p class="sub" style="margin-top:6px">지금 위치를 친구에게 보낼까요? 숙소에 도착하면 자동으로 알려 줘요.</p>
+<div class="stack"><button class="btn p">친구에게 귀가 공유</button><button class="btn s">택시 부르기</button><button class="btn s">대리 부르기</button><button class="btn s">불편한 일 알리기</button></div><p class="sub" style="margin-top:16px">위급하면 112(경찰), 119(구급)에 바로 전화하세요.</p>`},
+owner(){return `<h2>우리 가게 창불 켜기</h2><p class="sub">지금 분위기를 눌러 주세요. 손님 화면에 바로 보여요.</p>
+<div class="big">${['한산','적당','북적'].map(l=>`<button style="background:${LV[l]};${S.owner==l?'outline:3px solid #fff':''}" onclick="S.owner='${l}';draw()">${l}</button>`).join('')}</div>
+<p>남은 자리 <button class="chip" onclick="S.seats=Math.max(0,S.seats-1);draw()">−</button> ${S.seats}석 <button class="chip" onclick="S.seats++;draw()">+</button></p>
+<div class="ask"><input placeholder="오늘 소식 (예: 21시 막걸리 시음)"></div><button class="btn" style="margin-top:12px;width:100%">알리기</button>`}
+};
+const TABS=[['home','오늘 밤'],['map','지도'],['story','스토리'],['mate','메이트'],['gwan','나의 괸당']];
+function go(t){S.tab=t;draw()}
+function open_(id){S.pick=id;S.tab='detail';draw()}
+function p_ci(){const p=P.find(x=>x.id==S.pick);p.ci++;draw()}
+function draw(){const st=S.step<3;
+$('main').innerHTML=st?V.start():V[S.tab]();
+$('tabs').style.display=st?'none':'';$('fab').style.display=st||S.tab=='safe'||S.tab=='owner'?'none':'';
+$('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${k==S.tab?'on':''}" onclick="go('${k}')">${t}</button>`).join('');
+$('main').scrollTop=0}
+draw();
+</script>
+</body>
+</html>
