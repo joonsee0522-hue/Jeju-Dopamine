@@ -301,11 +301,7 @@ ${S.write?`<form class="card pform" id="pf"><h3>파티원 모집 글 쓰기</h3>
 <div class="row">${['전체',...DAYS].map(d=>`<button class="chip ${d==S.pd?'on':''}" data-pd="${d}">${d}</button>`).join('')}</div>
 ${list.length?list.map(pcard).join(''):'<div class="empty"><p>아직 이 날 모집 글이 없어요. 첫 글을 올려 보세요.</p></div>'}
 <p class="note">"예시" 글은 화면 설명용이에요. 시안에서는 내가 쓴 글이 이 휴대폰에만 저장돼요.</p>`},
-mate(){const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${S.sv!="party"}" class="${S.sv!="party"?"on":""}" data-sv="chat">메이트와 대화</button><button role="tab" aria-selected="${S.sv=="party"}" class="${S.sv=="party"?"on":""}" data-sv="party">파티원 구해요</button></div>`;
-if(S.sv=="party")return seg+V.party();
-return `${seg}<h2>도파민 메이트</h2><div class="chat" aria-live="polite">${S.chat.map(([w,t,id,ln])=>`<div class="msg ${w}">${esc(t)}${id?`<br><button class="btn s" data-open="${id}">가게 보기</button>`:''}${ln?`<br><a class="btn s" style="text-decoration:none;display:inline-flex;align-items:center;margin-top:6px" href="${ln[1]}" target="_blank" rel="noopener">${esc(ln[0])}</a>`:''}</div>`).join('')}</div>
-<div class="row">${['조용한 바 알려 줘','오늘 파티 있는 곳','2차 어디 가?','근처 숙소 알려 줘','막차 언제야?'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('')}</div>
-<form class="ask" id="askf"><input id="q" placeholder="메이트에게 물어보기" aria-label="메이트에게 물어보기" autocomplete="off"><button class="btn">보내기</button></form>`},
+mate(){return V.party()},
 gwan(){return `<h2>나의 괸당</h2><p class="sub">자주 가는 가게를 담아 두면 새 소식을 먼저 알려 드려요.</p>
 ${S.gwan.length?S.gwan.map(id=>item(find(id))).join(''):'<div class="empty"><p>아직 괸당이 없어요. 마음에 드는 가게에서 "괸당에 담기"를 눌러 보세요.</p></div>'}
 <div class="card"><p class="sub">사장님이세요?</p><button class="btn s" style="margin-top:8px" data-tab="owner">사장님 모드</button></div>
@@ -368,7 +364,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
 if(e.target.id=='pf'){const f=new FormData(e.target),g=k=>String(f.get(k)||'').trim();
 if(NO_CONTACT.test(g('title')+' '+g('memo')+' '+g('place'))){toast('연락처나 아이디는 적을 수 없어요. 신청이 오면 앱 안 대화로 이어져요');return}
 S.posts.unshift({id:'u'+Date.now(),day:g('day'),time:g('time'),r:g('r'),place:g('place'),title:g('title'),memo:g('memo'),max:+g('max'),cur:1,ago:null});S.write=false;S.pd='전체';save();draw();toast('모집 글을 올렸어요');return}
-const v=$('q').value.trim();if(v)reply(v)});
+const q=$('q');if(q&&q.value.trim())reply(q.value.trim())});
 $('fab').onclick=()=>go('safe');
 function draw(focus){const st=S.step<3||S.step==9;
 $('main').innerHTML=st?V.start():V[S.tab]();
@@ -378,7 +374,7 @@ $('tabs').innerHTML=TABS.map(([k,t])=>`<button class="${k==cur?'on':''}" data-ta
 if(focus){$('main').scrollTop=0;const h=$('main').querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus()}}}
 const hs=location.hash.slice(1);
 if(hs=='party'){S.sv='party'}
-if(['home','map','story','mate','gwan','detail','safe','owner','party'].includes(hs)||(hs.startsWith('live-')&&find(hs.slice(5)))){if(S.step<3||S.step==9)S.step=3;if(hs=='detail'||hs=='map')S.pick='a';if(hs.startsWith('live-')){S.pick=hs.slice(5);S.tab='detail'}if(hs=='mate')reply('조용한 바 알려 줘');S.tab=hs.startsWith('live-')?'detail':hs=='party'?'mate':hs}
+if(['home','map','story','mate','gwan','detail','safe','owner','party'].includes(hs)||(hs.startsWith('live-')&&find(hs.slice(5)))){if(S.step<3||S.step==9)S.step=3;if(hs=='detail'||hs=='map')S.pick='a';if(hs.startsWith('live-')){S.pick=hs.slice(5);S.tab='detail'}S.tab=hs.startsWith('live-')?'detail':hs=='party'?'mate':hs}
 draw();pull();setInterval(pull,60000);
 }
 </script>
