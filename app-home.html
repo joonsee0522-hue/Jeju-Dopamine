@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 도파민 앱 시안</title>
+<meta name="claude:search" content="제주의 혼술바와 게스트하우스를 찾는 모바일 앱 '제주 도파민'의 화면 시안. 오늘 밤 홈 화면, 가게 상세 화면, 지역 지도 화면을 휴대폰 모양으로 나란히 보여 준다. 어두운 밤 바탕에 감귤색과 분홍색 포인트를 쓴 앱 목업이다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16110f;--app:#1f1916;--card:#2b231f;--card2:#362c26;--ink:#f6eee8;--soft:#c9b9ad;--or:#ff6a13;--pk:#ff9fbd;--ye:#ffc04d;--mi:#9fd8c8;--line:#3f332c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.top{padding:36px max(5vw,16px) 10px;max-width:1300px;margin:0 auto}
+.top h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px}
+.top p{color:var(--soft);margin:0;max-width:46em;font-size:16px}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;padding:28px max(5vw,16px) 24px;max-width:1300px;margin:0 auto}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{color:var(--soft);font-size:15px;font-weight:600}
+.ph{width:390px;max-width:calc(100vw - 32px);height:844px;background:#0c0908;border-radius:54px;padding:12px;box-shadow:0 0 0 2px #3a2f29,0 30px 60px -20px #000}
+.sc{position:relative;height:100%;background:var(--app);border-radius:43px;overflow:hidden;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;padding:14px 28px 6px;font-size:14px;font-weight:800}
+.body{flex:1;overflow:hidden;padding:4px 18px 0}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:8px 6px 22px;background:#1a1513}
+.nav div{text-align:center;font-size:11px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .on{color:var(--or);font-weight:800}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:4px 0 2px}
+.logo{font-family:'Black Han Sans',sans-serif;font-size:25px;color:var(--or)}
+.bell{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;position:relative}
+.bell svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2}
+.bell i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--pk)}
+.loc{font-size:13px;color:var(--soft)}
+.loc b{color:var(--ink)}
+.stories{display:flex;gap:12px;margin:12px -18px 0;padding:0 18px;overflow:hidden}
+.st{flex:none;width:62px;text-align:center;font-size:11px;color:var(--soft)}
+.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--or),var(--pk),var(--or))}
+.ring.seen{background:var(--line)}
+.ring div{width:100%;height:100%;border-radius:50%;border:3px solid var(--app);display:grid;place-items:center;font-weight:800;font-size:18px;color:#2a1206}
+.tabs{display:flex;gap:6px;margin:14px 0 12px}
+.tabs span{flex:none;padding:6px 11px;border-radius:99px;font-size:13px;background:var(--card);color:var(--soft)}
+.tabs .on{background:var(--or);color:#2a1206;font-weight:800}
+.mate{background:linear-gradient(135deg,#ff6a13,#ff8a3d);color:#2a1206;border-radius:22px;padding:14px 16px}
+.mate .t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.av{width:28px;height:28px;border-radius:50%;background:#2a1206;color:var(--or);display:grid;place-items:center;font-family:'Black Han Sans',sans-serif;font-size:14px}
+.mate p{margin:8px 0 10px;font-size:14px;line-height:1.45}
+.course{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.course div{background:#2a120618;border:1px solid #2a120633;border-radius:12px;padding:7px 8px;font-size:12px;line-height:1.3}
+.course b{display:block;font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px}
+.sec h3{margin:0;font-size:17px}
+.sec span{font-size:12px;color:var(--soft)}
+.pl{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center}
+.ic svg{width:26px;height:26px;fill:none;stroke:#2a1206;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pl b{font-size:15px}
+.pl small{display:block;font-size:12px;color:var(--soft);line-height:1.4}
+.lv{text-align:right}
+.lv em{display:inline-block;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:8px;color:#2a1206}
+.meter{display:flex;gap:3px;margin-top:6px;justify-content:flex-end}
+.meter i{width:8px;height:14px;border-radius:3px;background:var(--line)}
+.sos{position:absolute;right:18px;bottom:96px;background:var(--pk);color:#2a1206;font-weight:800;font-size:13px;border-radius:99px;padding:10px 14px;box-shadow:0 8px 20px -6px #000;display:flex;gap:6px;align-items:center}
+.sos svg{width:16px;height:16px;fill:none;stroke:#2a1206;stroke-width:2.4}
+/* detail */
+.hero{height:230px;position:relative;flex:none}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.back{position:absolute;top:52px;left:18px;width:36px;height:36px;border-radius:50%;background:#0008;display:grid;place-items:center}
+.back svg{position:static;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4}
+.dt{padding:14px 18px 0;flex:1;overflow:hidden}
+.dt h2{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:27px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.chips span{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card);color:var(--soft)}
+.now{background:var(--card);border-radius:18px;padding:12px 14px}
+.now .h{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.now .big{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-weight:800;font-size:18px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}
+.ratio{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:5px}
+.info{margin:10px 0 0;font-size:13px}
+.info div{display:grid;grid-template-columns:62px 1fr;padding:5px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--soft)}
+.info dd{margin:0}
+.btns{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;padding:10px 18px 24px}
+.btns div{text-align:center;padding:13px 0;border-radius:15px;font-weight:800;font-size:14px}
+/* map */
+.mapwrap{position:relative;flex:1;margin:10px -18px 0;background:#173540;overflow:hidden}
+.mapin{position:absolute;left:50%;top:50%;width:390px;height:560px;transform:translate(-50%,-50%)}
+.mapin svg.m{position:absolute;inset:0;width:390px;height:560px}
+.sb.ov{position:absolute;top:0;left:0;right:0;z-index:2;color:#fff}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #1f1916}
+.pin b svg{transform:rotate(45deg);width:15px;height:15px;fill:none;stroke:#2a1206;stroke-width:2.6;stroke-linecap:round}
+.rl{position:absolute;font-size:12px;font-weight:800;color:#2a1206;background:#fbf3ecdd;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;background:var(--app);border-radius:20px;padding:12px 14px}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--soft);margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.note{text-align:center;color:var(--soft);font-size:13px;padding:0 16px 36px}
+body.shot{background:transparent}
+body.shot .ph{box-shadow:none}
+body.shot .top,body.shot .note,body.shot figcaption{display:none}
+body.shot .row{padding:0;gap:0;justify-content:flex-start}
+body.shot figure:not(.pick){display:none}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>제주 도파민 앱 시안</h1>
+<p>첫 화면 "오늘 밤"에서 도파민 메이트의 코스, 제휴 가게 스토리, 내 지역의 지금 분위기를 한 번에 봅니다. 가게를 누르면 상세 화면, 아래 탭의 지도에서는 다섯 지역의 붐빔을 핀 색으로 봅니다.</p>
+</div>
+
+<div class="row">
+<figure id="f-home">
+<div class="ph"><div class="sc">
+<div class="sb"><span>21:12</span><span>5G 82%</span></div>
+<div class="body">
+<div class="hd"><div><div class="logo">제주 도파민</div><div class="loc">오늘 밤 · 숙소 <b>구제주</b></div></div><div class="bell"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg><i></i></div></div>
+<div class="stories" id="stories"></div>
+<div class="tabs" id="tabs"></div>
+<div class="mate">
+<div class="t"><div class="av">도</div>도파민 메이트 · 오늘 밤 코스</div>
+<p>숙소에서 걸어서 8분, 지금 딱 적당히 붐비는 혼술바부터 가 볼까요? 막차는 23:40이에요.</p>
+<div class="course"><div><b>20:00</b>고기국수 저녁</div><div><b>21:00</b>혼술바 A</div><div><b>23:30</b>택시 귀가</div></div>
+</div>
+<div class="sec"><h3>지금 분위기 좋은 곳</h3><span>3분 전 갱신</span></div>
+<div id="places"></div>
+</div>
+<div class="sos"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg>안전 귀가</div>
+<div class="nav" id="nav1"></div>
+</div></div>
+<figcaption>오늘 밤 (첫 화면)</figcaption>
+</figure>
+
+<figure id="f-detail">
+<div class="ph"><div class="sc">
+<div class="sb ov"><span>21:13</span><span>5G 82%</span></div>
+<div class="hero">
+<svg viewBox="0 0 390 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1d14"/><stop offset="1" stop-color="#5a2a18"/></linearGradient><radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="230" fill="url(#wall)"/>
+<rect x="40" y="40" width="310" height="70" rx="6" fill="#2a120a"/>
+<g fill="#ff9fbd"><rect x="56" y="58" width="12" height="40" rx="3"/><rect x="76" y="50" width="12" height="48" rx="3" fill="#ffc04d"/><rect x="96" y="62" width="12" height="36" rx="3" fill="#9fd8c8"/><rect x="250" y="54" width="12" height="44" rx="3" fill="#ff6a13"/><rect x="270" y="60" width="12" height="38" rx="3"/><rect x="290" y="50" width="12" height="48" rx="3" fill="#ffc04d"/></g>
+<circle cx="195" cy="75" r="22" fill="#ff6a13"/><path d="M182 75h26M195 62v26" stroke="#2a120a" stroke-width="3"/>
+<ellipse cx="120" cy="20" rx="90" ry="60" fill="url(#lamp)"/><ellipse cx="290" cy="20" rx="90" ry="60" fill="url(#lamp)"/>
+<path d="M120 0v12M290 0v12" stroke="#2a120a" stroke-width="2"/><circle cx="120" cy="16" r="6" fill="#ffe3b0"/><circle cx="290" cy="16" r="6" fill="#ffe3b0"/>
+<rect x="0" y="150" width="390" height="80" fill="#2a120a"/><rect x="0" y="146" width="390" height="10" fill="#7a3c22"/>
+<g fill="#1a0b06"><rect x="60" y="170" width="34" height="60" rx="6"/><rect x="150" y="170" width="34" height="60" rx="6"/><rect x="240" y="170" width="34" height="60" rx="6"/><rect x="330" y="170" width="34" height="60" rx="6"/></g>
+<path d="M200 118h18l-2 28h-14z" fill="#ffc04d" opacity=".9"/><path d="M200 118h18" stroke="#fff6" stroke-width="2"/>
+</svg>
+<div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+</div>
+<div class="dt">
+<h2>혼술바 A</h2>
+<div class="chips"><span>혼술바</span><span>구제주</span><span>바 자리 10석</span><span>혼자 오는 손님 많음</span></div>
+<div class="now">
+<div class="h"><span>지금 분위기</span><span>21:09 갱신 · 체크인 12명</span></div>
+<div class="big"><span class="lv"><em style="background:var(--ye)">적당</em></span>자리 3석 남았어요</div>
+<div class="bar"><i style="width:48%;background:var(--or)"></i><i style="width:52%;background:var(--pk)"></i></div>
+<div class="ratio"><span>성비 · 비슷해요</span><span>익명 체크인 기준</span></div>
+</div>
+<dl class="info">
+<div><dt>인스타</dt><dd>오늘 21시 제주 막걸리 시음 (스토리)</dd></div>
+<div><dt>소개</dt><dd>사장님이 고른 제주 술과 조용한 음악</dd></div>
+<div><dt>주소</dt><dd>제주시 구제주 (예시 주소)</dd></div>
+<div><dt>연락처</dt><dd>064-000-0000 (예시)</dd></div>
+<div><dt>영업</dt><dd>19:00 ~ 02:00 · 월요일 휴무</dd></div>
+<div><dt>제주 술</dt><dd>한라산 소주 · 제주 막걸리 · 수제 맥주</dd></div>
+</dl>
+</div>
+<div class="btns"><div style="background:var(--card2)">체크인</div><div style="background:#03c75a;color:#fff">네이버 예약</div></div>
+</div></div>
+<figcaption>가게 상세</figcaption>
+</figure>
+
+<figure id="f-map">
+<div class="ph"><div class="sc">
+<div class="sb"><span>21:14</span><span>5G 81%</span></div>
+<div class="body" style="display:flex;flex-direction:column;padding-bottom:0">
+<div class="hd"><div><div class="logo">지도</div><div class="loc">제휴 가게 · 핀 색은 지금 분위기</div></div></div>
+<div class="tabs" style="margin-bottom:0"><span class="on">전체</span><span>혼술바</span><span>게스트하우스</span><span>파티 있음</span></div>
+<div class="mapwrap">
+<div class="mapin"><svg class="m" viewBox="0 0 390 560" aria-hidden="true">
+<rect width="390" height="560" fill="#173540"/>
+<g transform="rotate(-12 195 240)">
+<path d="M40 250 C40 175 120 130 200 128 C285 126 360 165 362 225 C364 290 300 340 205 345 C115 350 40 320 40 250Z" fill="#3a4a3a"/>
+<path d="M40 250 C40 175 120 130 200 128 C285 126 360 165 362 225 C364 290 300 340 205 345 C115 350 40 320 40 250Z" fill="none" stroke="#5f7a5f" stroke-width="3"/>
+<ellipse cx="200" cy="238" rx="38" ry="26" fill="#56695a"/><ellipse cx="200" cy="238" rx="14" ry="9" fill="#6f8571"/>
+<path d="M150 135 C150 190 160 220 172 236" stroke="#1f1916" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".6"/>
+<path d="M245 133 C238 190 230 220 228 236" stroke="#1f1916" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".6"/>
+<path d="M46 270 C120 262 280 262 358 250" stroke="#1f1916" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".6"/>
+<path d="M190 130 C192 150 192 165 190 180" stroke="#1f1916" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".6"/>
+</g>
+</svg>
+<div class="rl" style="left:18px;top:205px">제주시 서쪽</div>
+<div class="rl" style="left:112px;top:226px">신제주</div>
+<div class="rl" style="left:186px;top:100px">구제주</div>
+<div class="rl" style="left:282px;top:214px">제주시 동쪽</div>
+<div class="rl" style="left:196px;top:328px">서귀포시</div>
+<div id="pins"></div></div>
+<div class="sheet">
+<div class="pl" style="border:0;padding:0"><div class="ic" style="background:var(--pk)"><svg viewBox="0 0 24 24"><path d="M7 3h10l-5 8z"/><path d="M12 11v8M8 21h8"/></svg></div><div><b>혼술바 A</b><small>구제주 · 도보 8분 · 자리 3석</small></div><div class="lv"><em style="background:var(--ye)">적당</em></div></div>
+<div class="legend"><span><i style="background:var(--or)"></i>북적</span><span><i style="background:var(--ye)"></i>적당</span><span><i style="background:var(--mi)"></i>한산</span></div>
+</div>
+</div>
+</div>
+<div class="nav" id="nav3"></div>
+</div></div>
+<figcaption>지역 지도</figcaption>
+</figure>
+</div>
+<p class="note">화면 속 가게 이름, 주소, 연락처, 숫자는 모두 예시입니다. 지도는 지역 위치만 나타낸 그림입니다.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const lc={'북적':'var(--or)','적당':'var(--ye)','한산':'var(--mi)'};
+const glass='<svg viewBox="0 0 24 24"><path d="M7 3h10l-5 8z"/><path d="M12 11v8M8 21h8"/></svg>';
+const house='<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>';
+$('stories').innerHTML=[['바A','var(--pk)',0],['게B','var(--ye)',0],['바C','var(--mi)',0],['게D','var(--or)',1],['바E','var(--pk)',1]].map(([n,c,s])=>`<div class="st"><div class="ring${s?' seen':''}"><div style="background:${c}">${n}</div></div>${n.startsWith('바')?'혼술바 ':'게하 '}${n.slice(1)}</div>`).join('');
+$('tabs').innerHTML=['동쪽','서쪽','신제주','구제주','서귀포'].map(t=>`<span class="${t=='구제주'?'on':''}">${t}</span>`).join('');
+$('places').innerHTML=[
+['바','혼술바 A','도보 8분 · 성비 비슷해요 · 자리 3석','적당',3],
+['게','게스트하우스 B','오늘 21시 거실 파티 · 신청 14명','북적',5],
+['바','혼술바 C','도보 14분 · 조용한 바 자리','한산',1]
+].map(([k,n,d,l,m])=>`<div class="pl"><div class="ic" style="background:${k=='바'?'var(--pk)':'var(--ye)'}">${k=='바'?glass:house}</div><div><b>${n}</b><small>${d}</small></div><div class="lv"><em style="background:${lc[l]}">${l}</em><div class="meter">${[1,2,3,4,5].map(i=>`<i style="${i<=m?'background:'+lc[l]:''}"></i>`).join('')}</div></div></div>`).join('');
+const nav=on=>[['오늘 밤','<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'],['지도','<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'],['스토리','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'],['메이트','<path d="M4 5h16v11H9l-5 4z"/>'],['나의 괸당','<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>']].map(([t,p])=>`<div class="${t==on?'on':''}"><svg viewBox="0 0 24 24">${p}</svg>${t}</div>`).join('');
+$('nav1').innerHTML=nav('오늘 밤');$('nav3').innerHTML=nav('지도');
+$('pins').innerHTML=[[70,268,'바','한산'],[100,252,'게','북적'],[136,196,'게','적당'],[164,204,'바','북적'],[200,164,'바','적당'],[226,172,'게','북적'],[250,160,'바','한산'],[304,204,'게','적당'],[336,208,'바','한산'],[206,318,'게','적당'],[246,312,'바','북적'],[292,284,'게','한산']].map(([x,y,k,l])=>`<div class="pin" style="left:${x}px;top:${y}px"><b style="background:${lc[l]}">${k=='바'?'<svg viewBox="0 0 24 24"><path d="M7 4h10l-5 8zM12 12v7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg>'}</b></div>`).join('');
+const shot=()=>{const h=location.hash.replace('#','');const on=h.startsWith('shot-');document.body.classList.toggle('shot',on);document.querySelectorAll('figure').forEach(f=>f.classList.toggle('pick',on&&f.id=='f-'+h.slice(5)))};
+addEventListener('hashchange',shot);shot();
+}
+</script>
+</body>
+</html>

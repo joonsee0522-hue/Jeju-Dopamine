@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 도파민 기획서</title>
+<meta name="claude:search" content="제주의 혼술바와 게스트하우스를 지역별로 모아 지금 분위기를 보여 주는 AI 여행 앱 '제주 도파민'의 서비스 기획서. 대상, 문제, 해결 방법, 데이터 원칙, 기능, Agent가 하는 일, 화면 구성, 기대 효과를 한 페이지에 담았다. 감귤색 첫 화면에 앱 홈 화면 시안이 있고, 아래는 어두운 현무암색 바탕의 섹션들이다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1f1916;--bg2:#2a221e;--ink:#f6eee8;--soft:#cdbfb5;--or:#ff6a13;--pk:#ff9fbd;--line:#43372f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--or);color:#2a1206}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.kick{font-weight:800;font-size:18px;margin-bottom:14px}
+.lead{font-size:19px;max-width:34em;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:#2a1206;color:#ffe3d1;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.phone{justify-self:center;width:min(330px,100%);background:#171210;border-radius:38px;padding:12px;box-shadow:0 24px 0 -8px #c4470a}
+.scr{background:#1f1916;color:var(--ink);border-radius:28px;padding:18px 14px 16px;font-size:14px}
+.scr .t{display:flex;justify-content:space-between;align-items:baseline}
+.scr .t b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:22px;color:var(--or)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+.tabs i{font-style:normal;flex:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--soft)}
+.tabs i.on{background:var(--or);border-color:var(--or);color:#2a1206;font-weight:800}
+.mate{background:#3a2015;border-radius:16px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.mate b{color:var(--pk)}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
+.dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#2a1206}
+.pl small{display:block;color:var(--soft);font-size:13px}
+.lv{font-size:13px;font-weight:800;border-radius:8px;padding:2px 8px;color:#2a1206}
+.note{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+.hero .note{color:#5a2a10}
+nav{position:sticky;top:0;z-index:2;background:#171210;border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg2);outline:none}
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.alt .card{background:var(--bg2)}
+.band:not(.alt) .card{background:var(--bg2)}
+.card p{color:var(--soft);margin:0}
+.num{font-family:'Black Han Sans',sans-serif;color:var(--or);font-size:34px;line-height:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--pk);font-weight:800}
+td:first-child{font-weight:600;white-space:nowrap}
+.no{color:#ff8f8f;text-decoration:line-through;text-decoration-color:#ff8f8f80}
+.yes b{color:var(--or)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--bg2);border-radius:14px;padding:14px;border-top:4px solid var(--or)}
+.flow div:nth-child(even){border-top-color:var(--pk)}
+.flow b{display:block;margin-bottom:4px}
+.flow span{color:var(--soft);font-size:15px}
+.big{font-size:20px;max-width:44em}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:#2a1206;background:var(--pk);border-radius:6px;padding:1px 8px;margin-right:6px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--pk);font-weight:800}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<div>
+<div class="kick">제주 이야기 AI Agent 서비스 기획서</div>
+<h1>제주 도파민</h1>
+<p class="lead"><b>혼저 옵서, 혼술 헙서.</b> 지금 분위기 좋은 제주의 혼술바와 게스트하우스를 지역별로 한눈에 보여 주고, AI Agent <b>도파민 메이트</b>가 오늘 밤 갈 곳을 먼저 챙겨 주는 여행 앱입니다.</p>
+<p class="lead" style="margin-top:6px">여행하고, 사람도 만나고, 혼술도 즐기고, 게스트하우스에서 추억도 쌓는 하루.</p>
+<div class="chips"><span>제주시 동쪽</span><span>제주시 서쪽</span><span>신제주</span><span>구제주</span><span>서귀포시</span></div>
+</div>
+<div>
+<div class="phone" role="img" aria-label="제주 도파민 앱 홈 화면 시안">
+<div class="scr">
+<div class="t"><b>제주 도파민</b><span style="color:var(--soft);font-size:13px">오후 9:12</span></div>
+<div class="tabs"><i>동쪽</i><i>서쪽</i><i>신제주</i><i class="on">구제주</i><i>서귀포</i></div>
+<div class="mate"><b>도파민 메이트</b> · 오늘 밤 코스<br>숙소에서 걸어서 8분, 지금 적당히 붐비는 혼술바부터 가 볼까요? 막차는 23:40이에요.</div>
+<div id="places"></div>
+</div>
+</div>
+<p class="note">화면 속 가게 이름과 숫자는 예시입니다.</p>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll" id="nav"></div></nav>
+
+<section class="band" id="target">
+<div class="in">
+<h2>누구를 위한 서비스인가</h2>
+<div class="grid" id="targets"></div>
+<p style="margin-top:16px;color:var(--soft)"><span class="tag">만 19세 이상</span>술과 만남이 있는 서비스라 성인 인증 후 사용합니다.</p>
+</div>
+</section>
+
+<section class="band alt" id="problem">
+<div class="in">
+<h2>혼자 온 제주, 밤이 막막하다</h2>
+<div class="grid" id="problems"></div>
+</div>
+</section>
+
+<section class="band" id="solution">
+<div class="in">
+<h2>지역별로 모으고, 지금 분위기를 보여 준다</h2>
+<div class="grid" id="solutions"></div>
+</div>
+</section>
+
+<section class="band alt" id="data-rule">
+<div class="in">
+<h2>데이터는 동의받은 것만, 사람은 숫자로만</h2>
+<p class="big">원하는 기능은 그대로 살리고, 인스타그램 약관과 손님 개인정보를 지키는 방식으로 모읍니다. 사진 속 얼굴과 개인 계정은 분석하지 않습니다.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>원하는 것</th><th>하지 않는 방법</th><th>제주 도파민의 방법</th></tr></thead>
+<tbody id="rules"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="story">
+<div class="in">
+<h2>제주 이야기로 만든 말과 기능</h2>
+<div class="grid" id="stories"></div>
+</div>
+</section>
+
+<section class="band alt" id="features">
+<div class="in">
+<h2>하고 싶은 기능 9가지</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>기능</th><th>내용</th></tr></thead>
+<tbody id="feats"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="region">
+<div class="in">
+<h2>제주를 다섯 지역으로 나눈다</h2>
+<div class="grid" id="regions"></div>
+<h3 style="margin-top:34px;font-size:22px">첫 제휴 후보 10곳</h3>
+<p style="color:var(--soft)">주소, 연락처, 인스타 계정, 지역은 가게에 직접 확인하고 제휴 동의를 받은 뒤 채웁니다. 확인 전에는 앱에 올리지 않습니다.</p>
+<div class="grid" id="partners"></div>
+</div>
+</section>
+
+<section class="band alt" id="agent">
+<div class="in">
+<h2>도파민 메이트가 스스로 하는 일</h2>
+<div class="flow" id="agentflow"></div>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="in">
+<h2>쓰고 싶은 데이터와 도구</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>데이터·도구</th><th>쓰는 곳</th></tr></thead>
+<tbody id="toolrows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band alt" id="screens">
+<div class="in">
+<h2>화면 구성 아이디어</h2>
+<div class="flow" id="screenflow"></div>
+</div>
+</section>
+
+<section class="band" id="effect">
+<div class="in">
+<h2>기대 효과와 다음 단계</h2>
+<div class="grid" id="effects"></div>
+<h3 style="margin-top:34px;font-size:22px">다음 단계</h3>
+<div class="flow" id="next"></div>
+</div>
+</section>
+
+<footer>제주 도파민 서비스 기획서 · 2026년 12월 · 지역 분류와 기능은 기획 단계의 안입니다.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lvc={'북적':'#ff6a13','적당':'#ffc04d','한산':'#9fd8c8'};
+$('places').innerHTML=[
+['바','예시 혼술바 A','도보 8분 · 성비 비슷해요','적당'],
+['게','예시 게스트하우스 B','오늘 21시 거실 파티','북적'],
+['바','예시 혼술바 C','도보 14분 · 조용한 바 자리','한산']
+].map(([k,n,d,l])=>`<div class="pl"><div class="dot" style="background:${k=='바'?'#ff9fbd':'#ffc04d'}">${k}</div><div><b>${n}</b><small>${d}</small></div><span class="lv" style="background:${lvc[l]}">${l}</span></div>`).join('');
+
+$('nav').innerHTML=[['target','대상'],['problem','문제'],['solution','해결'],['data-rule','데이터 원칙'],['story','제주 이야기'],['features','기능'],['region','지역·가게'],['agent','Agent'],['tools','데이터·도구'],['screens','화면'],['effect','기대 효과']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+
+const cards=(id,arr)=>$(id).innerHTML=arr.map(([a,b,c])=>`<div class="card">${c?`<div class="num">${c}</div>`:''}<h3>${a}</h3><p>${b}</p></div>`).join('');
+
+cards('targets',[
+['혼자 여행하는 20~30대','낮엔 오름과 바다, 밤엔 혼자 가도 어색하지 않은 바와 대화가 있는 숙소를 찾습니다.'],
+['게스트하우스 파티를 찾는 여행자','오늘 파티가 열리는지, 사람이 얼마나 오는지 궁금합니다.'],
+['한 달 살기·워케이션','동네별로 정리된 단골 혼술바와 영업시간·휴무가 필요합니다.'],
+['혼술바·게스트하우스 사장님','평일·비수기에도 새 손님을 만나고 예약을 늘리고 싶습니다.']
+]);
+cards('problems',[
+['정보가 흩어져 있다','가게마다 인스타그램, 네이버 플레이스, 블로그에 따로 있습니다.','1'],
+['분위기는 가 봐야 안다','붐비는지, 혼자 온 사람이 있는지, 파티가 열리는지 스토리를 하나씩 눌러 봐야 합니다.','2'],
+['동선이 안 맞는다','숙소는 애월, 가고 싶은 바는 구제주. 택시비와 귀가가 걱정입니다.','3'],
+['혼자라서 걱정된다','처음 가는 바, 처음 만나는 사람, 늦은 밤 귀가가 부담입니다.','4'],
+['작은 가게는 알리기 어렵다','사장님 혼자 운영하는 곳이 많아 스토리 말고는 홍보 수단이 적습니다.','5']
+]);
+cards('solutions',[
+['지역별로 한눈에','숙소 지역을 고르면 근처 혼술바와 게스트하우스만 모아 봅니다.'],
+['가게 카드 하나에 다','인스타 소개, 가게 소개, 위치·주소·연락처, 영업시간, 네이버 예약 버튼.'],
+['지금 분위기를 숫자로','스토리, 체크인, 예약을 모아 한산·적당·북적 붐빔 지수와 성비 분위기를 보여 줍니다.'],
+['오늘 밤을 먼저 제안','도파민 메이트가 숙소와 일정을 보고 저녁부터 귀가까지 코스를 짭니다.'],
+['안전하게','만 19세 인증, 안전 귀가 공유, 택시·대리 바로가기, 신고·차단.']
+]);
+$('rules').innerHTML=[
+['실시간 인스타 스토리','남의 계정 스토리를 몰래 긁어 오기 (인스타그램 약관 위반)','<b>제휴 가게가 자기 비즈니스 계정을 연결</b>하면 Instagram 공식 API로 그 가게 스토리만 가져옵니다.'],
+['성비 파악','스토리 사진 속 얼굴로 성별 추정 (개인정보 침해, 부정확)','<b>익명 체크인 집계와 사장님 입력.</b> 손님이 스스로 고른 성별만 세고, 5명 이상일 때만 비슷해요·남성 많아요·여성 많아요 3단계로 보여 줍니다.'],
+['붐빔 정도','사진 속 사람 수 세기','<b>체크인 수, 예약 수, 사장님 "지금 분위기" 버튼, 스토리 횟수</b>를 합친 붐빔 지수.'],
+['네이버 예약 현황','네이버 페이지 자동 수집','<b>네이버 예약 링크로 연결</b>하고, 제휴 가게는 남은 자리를 사장님이 직접 공유합니다.']
+].map(([a,b,c])=>`<tr><td>${a}</td><td class="no">${b}</td><td class="yes">${c}</td></tr>`).join('');
+cards('stories',[
+['혼저 옵서예','"어서 오세요"라는 제주말 인사를 "혼저 옵서, 혼술 헙서"로. 혼자 와도 환영받는 첫인사입니다.'],
+['수눌음','이웃끼리 일을 서로 돕던 제주 문화. 여행자끼리 동행을 구하고, 가게끼리 손님을 이어 줍니다.'],
+['괸당','서로 얽힌 제주의 이웃·친척 관계. 단골 가게를 저장하는 "나의 괸당" 기능입니다.'],
+['제주 게스트하우스 문화','올레길과 함께 커진 1인 여행 숙소 문화. 저녁 파티와 거실 대화를 가게 소개에 담습니다.'],
+['제주의 술','한라산 소주, 제주 막걸리, 제주 수제 맥주. 가게마다 마실 수 있는 제주 술을 보여 줍니다.']
+]);
+$('feats').innerHTML=[
+['지역 지도·목록','제주시 동쪽·서쪽·신제주·구제주, 서귀포시. 혼술바·게스트하우스·둘 다 필터'],
+['가게 카드','인스타 소개, 가게 소개, 위치·주소·연락처, 영업시간·휴무, 제주 술, 네이버 예약 버튼'],
+['실시간 스토리','제휴 가게의 최근 24시간 스토리를 지역별로 모아 보기'],
+['지금 분위기','붐빔 지수(한산·적당·북적), 성비 분위기 3단계, 마지막 갱신 시각'],
+['예약 현황','네이버 예약 바로가기, 제휴 가게 남은 자리, 게스트하우스 파티 참가 신청'],
+['오늘 밤 코스','숙소에서 가까운 바와 귀가 방법까지 묶은 코스 추천'],
+['나의 괸당','단골 가게 저장, 그 가게 스토리가 올라오면 알림'],
+['안전','만 19세 인증, 안전 귀가 공유, 택시·대리 바로가기, 신고·차단, 과음 알림'],
+['사장님 모드','인스타 연결, "지금 분위기" 입력, 남은 자리·파티 공지']
+].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+cards('regions',[
+['제주시 동쪽','조천·함덕·김녕·구좌·월정'],
+['제주시 서쪽','애월·한림·협재·한경'],
+['신제주','연동·노형'],
+['구제주','일도·이도·삼도·건입·탑동'],
+['서귀포시','서귀포 시내·중문·성산·표선·남원·대정']
+]);
+$('partners').innerHTML=[['혼술바',['자작','소수의견','곁','자유의지']],['게스트하우스',['사교장','스테이블','끌림','모두의제주','네모스테이','소담소담']]]
+.map(([k,ns])=>`<div class="card"><h3>${k} ${ns.length}곳</h3><p>${ns.map(esc).join(' · ')}</p><p style="margin-top:8px;font-size:14px">지역·주소·연락처·인스타: 확인 필요</p></div>`).join('');
+const flow=(id,arr)=>$(id).innerHTML=arr.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+flow('agentflow',[
+['30분마다 분위기 갱신','스토리, 체크인, 예약을 모아 붐빔 지수와 성비 분위기를 다시 계산'],
+['스토리 소식 요약','"오늘 파티", "오늘 휴무", "신메뉴"를 읽어 가게 카드에 한 줄로'],
+['오늘 밤 먼저 제안','오후 6시쯤 숙소 지역과 취향을 보고 코스를 먼저 보냄'],
+['대안 찾기','북적이거나 문을 닫으면 가까운 비슷한 곳을 추천'],
+['날씨·이동 챙기기','비·강풍이면 실내 위주로, 막차 시간과 택시비를 미리'],
+['안전 확인','늦은 밤 귀가 방법을 묻고 안전 귀가 공유를 알림'],
+['사장님 알림','"지금 분위기"를 오래 안 바꿨으면 바꿔 달라고 알림']
+]);
+$('toolrows').innerHTML=[
+['Instagram Graph API','제휴 비즈니스 계정(가게 동의)의 게시물·스토리, 인스타 소개'],
+['네이버 지도·플레이스, 네이버 예약 링크','위치·주소·영업시간 확인, 예약 바로가기'],
+['카카오맵 API','지역 지도, 거리·길찾기'],
+['카카오T·대리 바로가기','귀가'],
+['기상청 단기예보 API','비·강풍일 때 코스 바꾸기'],
+['제주버스정보시스템','막차 시간'],
+['앱 자체 데이터','익명 체크인, 사장님 "지금 분위기" 입력, 남은 자리'],
+['Claude (생성형 AI)','스토리 소식 요약, 코스 추천, 대화형 안내']
+].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+flow('screenflow',[
+['시작','"혼저 옵서, 혼술 헙서" 인사, 만 19세 인증, 숙소 지역 고르기'],
+['홈 (오늘 밤)','지역 탭, 지금 분위기 좋은 곳, 도파민 메이트 코스 카드'],
+['지도','혼술바·게스트하우스 핀, 핀 색으로 붐빔 지수'],
+['스토리','지역별 제휴 가게 스토리 모아 보기'],
+['가게 상세','소개, 주소·연락처, 지금 분위기, 제주 술, 예약·체크인 버튼'],
+['메이트 대화','"애월인데 오늘 조용한 혼술바 있어?"'],
+['나의 괸당','단골 가게, 스토리 알림'],
+['안전','귀가 공유, 택시, 신고'],
+['사장님 모드','인스타 연결, 분위기 입력, 파티 공지']
+]);
+cards('effects',[
+['여행자','혼자 온 여행의 밤이 즐거워지고, 가게를 고르는 시간이 줄어듭니다.'],
+['사장님','평일·비수기에도 새 손님을 만나고, 스토리 하나가 홍보가 됩니다.'],
+['제주 지역','밤 관광과 체류 시간이 늘어 소비가 동네 작은 가게로 이어집니다.'],
+['안전한 만남 문화','성인 인증, 익명 집계, 안전 귀가로 혼자서도 안심하고 어울립니다.']
+]);
+flow('next',[
+['후보 10곳 제휴','직접 연락해 동의받고 주소·연락처·인스타 확인'],
+['구제주 시범 운영','2주 동안 체크인과 분위기 입력 데이터 쌓기'],
+['붐빔 지수 검증','사장님·손님 설문으로 실제 분위기와 비교'],
+['넓히기','다른 지역으로 넓히고 메이트 추천 붙이기']
+]);
+}
+</script>
+</body>
+</html>
